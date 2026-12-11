@@ -1,0 +1,14 @@
+// Cloudflare settings for the seb.how homepage (deployed by Workers Builds on every push to main).
+// The Worker serves the files in public/ at https://seb.how. Other projects claim their own paths
+// (e.g. seb.how/igp*) with routes in their own repos; a route beats this custom domain on its path.
+{
+  "name": "seb-how",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "seb.how", "custom_domain": true }
+  ]
+}

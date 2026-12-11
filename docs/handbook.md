@@ -1,0 +1,115 @@
+# seb.how handbook
+
+The shared reference for everything Seb builds: the website, the game, and every project after it.
+Every work session starts by reading this. Decisions get added to the log at the bottom, with dates.
+The master copy lives in the `seb-how` repo at `docs/handbook.md`; the claude.ai Project keeps a mirror (`claude/seb-dev-handbook.md`) so every chat can read it. Update both together.
+Project-specific details live in each project's own design doc (see Projects).
+
+## Principles
+- **Build for later, ship for now.** Each choice should still work with more projects, more players, more people working on it, and things being shared publicly. When a cheap choice now would be expensive to undo later (a URL people share, an account owner, a data format), take the durable option.
+- **One place for each fact.** Shared things (accounts, domains, hosting, conventions, decisions) live here. Project things live in that project's doc. Code lives in GitHub.
+- **Everything reproducible.** Settings that can live in a repo (routing, build config, redirects) live in the repo, not only in a dashboard.
+- **Write decisions down** with the date and the reason, so nobody has to rediscover why.
+
+## About Seb, and how we work together (from Seb, 2026-12-11)
+- **Goals, in order:** learn, have fun, share what he makes with his friends. Money is welcome if it happens, but it is not the aim. So: prefer free tiers and simple setups, make things easy to share (links, invites), and favour what's fun to build and play over what would monetise best.
+- **Open-minded:** always recommend a better way when there is one, even if it changes his plan, and say why. Point out Claude features that would do something better.
+- **Learning:** explain the why behind choices as we go, not only the what. New concepts get a short plain explanation the first time they come up.
+- **Transparency:** say what's certain and what's a guess, what something costs, what Claude can't do or can't see, and the trade-offs of each option.
+- **Conversation and questions:** ask when a decision is his to make; questions are welcome, not a nuisance. Keep notes (this handbook, the decision log, design docs) up to date as we go.
+
+## The map
+| Address | What | Repo | Status |
+|---|---|---|---|
+| seb.how | Homepage: a dark numbered index of all projects with a preview panel | Seb5501/seb-how | Built 2026-12-11; goes live once connected in Cloudflare |
+| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Playable, v18; ready for seb.how, still also on Vercel |
+| seb.how/<name> | Each future project at its own short path | seb-<name> | |
+| seb.how/<name>/how (idea) | Optional "how I made it" page per project: what was tried, learned, broken | in the project's repo | Idea, fits the name |
+| (subdomain, e.g. play.seb.how) | Multiplayer services: rooms + relay | inside the game repo or seb-how | Planned |
+
+Old addresses keep working through redirects: seb-igp.vercel.app → seb.how/igp.
+The claude.ai artifact copy of the game is a development preview, not the address to share.
+
+## Accounts and ownership
+Everything is owned by Seb's own accounts, with two-factor login turned on, on an email he'll keep for years.
+| Service | Used for | Plan | Notes |
+|---|---|---|---|
+| GitHub (Seb5501) | All code, one repo per project | Free | Pushing to `main` deploys |
+| Cloudflare | Domain, hosting, multiplayer rooms, relay | Free → paid when needed | Target home for everything |
+| Vercel | Current host of the game | Hobby (free) | Non-commercial use only; retire or keep for previews once Cloudflare is live |
+| Domain seb.how | The one link we share | $20.20/yr at Cloudflare (at cost, same every year) | Bought 2026-12-11; auto-renew on; DNSSEC on (pending → active by itself) |
+
+## Repos and conventions
+- Repo names: `seb-<project>` (seb-igp, seb-how for the homepage, …).
+- Each repo: `src/` (source), `docs/` (its design doc and notes), `test/` (automated checks), a one-step build, and the built site committed or produced by the host's build.
+- `main` is live: every push deploys. Bigger changes get tested before they're pushed.
+- Commit messages end with the session attribution lines given in each session.
+- Routing, redirects and build settings are files in the repo (e.g. `wrangler.jsonc`), so moving hosts never depends on remembering dashboard clicks.
+- Seb's standing preferences for anything with an interface: cut obvious or hand-holding text; use the full screen width; menus fit one screen; game text never mentions other games.
+
+## Hosting plan
+- **Now:** the game is a single static file on Vercel (auto-deploys from GitHub).
+- **How it's wired (set up 2026-12-11):** the homepage repo is a Cloudflare Worker named `seb-how` that serves `public/` on the custom domain seb.how. Each project is its own Worker with a route for its path (the game: Worker `seb-igp`, route `seb.how/igp*`); a route beats the custom domain on its path. A project's files sit in folders that mirror its path (the game's are in `public/igp/`). Settings live in each repo's `wrangler.jsonc`; Cloudflare's Workers Builds deploys on every push to `main`.
+- **Adding a project:** new repo `seb-<name>` with its files under `public/<name>/`, a `wrangler.jsonc` with route `seb.how/<name>*`, connect it in Cloudflare; then add a row and a preview entry to the homepage's `index.html`.
+- **Next:** Cloudflare hosts everything under seb.how. Each project is its own Cloudflare Worker deployed from its repo; path rules send seb.how/<name>* to that project and everything else to the homepage. Requests to static files are free and unlimited there. HTTPS comes free from Cloudflare (.how doesn't force it like .dev, so we turn on "Always use HTTPS").
+- **Multiplayer services:** Cloudflare Durable Objects for rooms (one object per game room; ~$5/month plan when needed), Cloudflare TURN for the relay (first 1,000 GB a month free, then $0.05/GB).
+- **Protection from day one:** spending limits and alerts on every paid service; short-lived relay passwords per game; rate limits on creating rooms.
+
+## Plans in progress
+### Multiplayer for Illegal Gun Parts (decided 2026-12-10)
+- Real online co-op, 2–4 players, peer to peer: one player's browser hosts and runs the game, the others send inputs and get the world back.
+- Built for up to 4 from the start, tested mostly with 2.
+- Steps: (1) investigation + throwaway prototype + design decisions; (2) rework the game for several players, single-player kept working; (3) online play: sync, invite links, reconnects, non-pausing menus, scaling.
+- Open design questions: shared or separate loot and gold, reviving, the hideout with several players, difficulty scaling by player count.
+
+### If it ever makes money (direction agreed 2026-12-11; not a goal, see About Seb)
+- Free web version on seb.how to build an audience; ads or a game portal for reach later.
+- A paid Steam version with more content once the game is solid; the web version becomes its demo. Online co-op is a selling point.
+- Avoid deals that would make the web version exclusive to one portal while seb.how is the main home.
+
+## Domain and trademark rules (seb.how)
+"SEB" is a trademark of Skandinaviska Enskilda Banken (Swedish bank), registered for insurance and financial services (class 36) and for scientific/technological services including design and development of computer hardware and software (class 42). Registering seb.how showed the standard Trademark Clearinghouse notice; Seb accepted it on 2026-12-11, and the bank's brand-protection agent (CSC) gets notified of the registration. That alone changes nothing.
+Under the domain dispute rules (UDRP) a brand must prove all three: same/confusingly similar name, no rights or legitimate interest on our side, and bad-faith registration and use. Being commonly known as Seb and making legitimate, noncommercial or fair use are recognised legitimate interests. Risk judged low, not zero; worst realistic case is losing the domain (and its links), not money. To keep it that way:
+- Nothing to do with money, banking or insurance; no pages asking for passwords or payments; no `/login`, `/account`, `/pay`, `/bank` paths.
+- Nothing resembling the bank's logo or look.
+- Make it obviously personal: the homepage says who Seb is; use "Seb" consistently (GitHub, social accounts).
+- Never offer to sell the domain to them; never park it with ads.
+- If they ever get in touch: reply politely, don't ignore it, bring the message to a session, consider a lawyer if it gets serious.
+
+## Look and feel (seb.how)
+- Dark index, picked by Seb from three directions on 2026-12-11 (design canvas: https://claude.ai/artifact/BBQWaWcWqA8LN54ET46fpd). Seb's edits: no intro line under the wordmark; each project's description sits in the preview panel under its screenshot; the meta line (number · version · controls) sits above the screenshot.
+- Colours: background #0E0F12, text #EDEEF0, muted #A3A7B0, lines #2A2D34, accent yellow #F3C544, "playable" green #7FD69B.
+- Fonts: Space Grotesk (headings, text) and JetBrains Mono (labels), both served from seb.how itself (SIL Open Font License), not from Google: faster, and visitors' browsers don't contact Google.
+- Every page has a share preview (title, line, 1200×630 picture) so links look good in chats.
+- A project's "How" button stays dimmed until its "how I made it" page exists.
+
+## Projects
+| Project | Path | Repo | Design doc |
+|---|---|---|---|
+| Homepage | / | Seb5501/seb-how | this handbook (`docs/handbook.md` in that repo) |
+| Illegal Gun Parts | /igp | Seb5501/seb-igp | claude/illegal-gun-parts-prototype-design.md (also `docs/design.md` in the repo) |
+
+## Decision log
+- **2026-12-10** Multiplayer will be real online co-op (not same-screen), peer to peer, up to 4 players. Groundwork starts before more big features, because every feature added first makes the switch more expensive (code grew 40% from v8 to v18).
+- **2026-12-10** Peer to peer keeps hosting cheap: players' own computers run the games; we only run the page, room handshakes and a relay for blocked networks.
+- **2026-12-11** Cloudflare becomes the home for the site and the multiplayer services; Vercel stays only until the move. Reason: free static hosting at any traffic, and rooms + relay live there anyway.
+- **2026-12-11** One personal domain for everything, neal.fun style (projects as paths). Seb first chose **seb.dev** because the site won't only hold games (taken; became seb.how, see below). Share only that address from now on, so hosts can change without breaking links.
+- **2026-12-11** Notes are kept in this handbook (shared) and per-project design docs, both in the claude.ai Project (renamed "seb.dev") and in the repos.
+- **2026-12-11** Seb's goals and working style recorded (About Seb). Priorities: learning, fun, sharing with friends; money secondary.
+- **2026-12-11** Cloudflare account created, two-factor login on.
+- **2026-12-11** seb.dev and seb.com were taken; seb.me showed in search but wasn't actually available. Reviewed the rest: skipped .io (uncertain future of the ending), .co (people type .com), the $4-5 endings and .work (spam reputations), and first-year-discount endings.
+- **2026-12-11** **Bought seb.how** ($20.20/yr, same every year): 3 letters, cheap, and "how" fits the learning goal (optional "how I made it" pages). Auto-renew on, DNSSEC on. Trademark notice for SEB (bank) accepted; rules recorded above.
+- **2026-12-11** Homepage repo will be `seb-how`. Claude can't create GitHub repos from its workspace, so Seb creates it empty and attaches it.
+
+- **2026-12-11** Homepage: Seb picked the dark index and edited it; built as plain HTML/CSS in `seb-how` (no build step), fonts self-hosted, share previews for the homepage and the game, a 404 page. The game repo got its Cloudflare settings (`wrangler.jsonc`, `worker.js`, `public/igp/`) and share tags; Vercel keeps serving it until the move is checked.
+
+## Open questions and small to-dos
+- The "about" link points at the top of the page, which has no about text since the intro line was removed. Add a short line, or drop the link? (Also helps the "obviously personal" trademark rule.)
+- The game still loads its fonts (Black Ops One, Chakra Petch) from Google; self-host them like the homepage's.
+- "How I made it" pages (seb.how/<name>/how), starting with the game.
+- Decide on www.seb.how: redirect it to seb.how, or leave it unused.
+
+## Next steps
+1. Seb: connect both repos in Cloudflare (Workers & Pages → import a repository): `seb-how` first, then `seb-igp`, with Claude's step-by-step. Check seb.how and seb.how/igp, turn on "Always use HTTPS". DNSSEC should show active by now.
+2. Claude: once seb.how/igp works, redirect seb-igp.vercel.app there and remove the Vercel copy.
+3. Multiplayer step 1 for the game.

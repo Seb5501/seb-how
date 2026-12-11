@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>seb.how</title>
+<meta name="description" content="Games and odd little things on the web, made by Seb.">
+<meta name="theme-color" content="#0E0F12">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://seb.how/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seb.how/">
+<meta property="og:site_name" content="seb.how">
+<meta property="og:title" content="seb.how">
+<meta property="og:description" content="Games and odd little things on the web, made by Seb.">
+<meta property="og:image" content="https://seb.how/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="seb.how, an index of Seb's projects">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"Space Grotesk";src:url(/fonts/space-grotesk.woff) format("woff");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(/fonts/jetbrains-mono.woff) format("woff");font-weight:100 800;font-display:swap}
+:root{--bg:#0E0F12;--ink:#EDEEF0;--muted:#A3A7B0;--dim:#8B909A;--line:#2A2D34;--accent:#F3C544;--ok:#7FD69B}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 32px 0;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:var(--muted)}
+.top nav{display:flex;gap:24px}
+.top a:hover{color:var(--accent)}
+.hero{padding:88px 0 64px}
+h1{margin:0;font-weight:700;font-size:clamp(64px,12vw,120px);line-height:.9;letter-spacing:-.05em}
+h1 .dot{color:var(--accent)}
+.grid{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.list{flex:999 1 560px;min-width:0}
+.rows{margin:0;padding:0;list-style:none}
+.cols .name{font-size:inherit;font-weight:inherit;letter-spacing:inherit}
+.cols{display:flex;gap:16px;padding:0 0 12px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.row{display:flex;gap:16px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.no{width:56px;flex:none;font-size:14px}
+.name{flex:1;min-width:0;font-size:32px;font-weight:700;letter-spacing:-.02em}
+.kind,.status{width:120px;flex:none;font-size:14px}
+.status{display:flex;align-items:center;gap:8px}
+.status i{width:8px;height:8px;border-radius:50%;background:currentColor}
+a.row{transition:background .15s,padding .15s}
+a.row .no{color:var(--accent)}
+a.row .kind{color:#C9CCD2}
+a.row .status{color:var(--ok)}
+a.row:hover,a.row:focus-visible,a.row.on{background:#15171B;padding-left:12px;padding-right:12px;margin:0 -12px}
+a.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.row.next{color:#5E636E}
+.row.next .no,.row.next .kind,.row.next .status{color:#7A7F8A}
+.row.faint{color:#3C4049}
+.preview{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.meta{font-size:13px;color:var(--dim)}
+.shot{display:block;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#2B2620;outline:1px solid var(--line)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.desc{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.actions{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-size:15px}
+.btn.how{border:1px solid #3A3E46;font-weight:500}
+.btn.how:hover{border-color:var(--muted)}
+.btn.how[aria-disabled=true]{color:#7A7F8A;border-style:dashed;cursor:default}
+.btn.play{background:var(--accent);color:#121212;font-weight:700;padding:0 20px}
+.btn.play:hover{filter:brightness(1.08)}
+footer{margin-top:auto;padding:120px 0 40px}
+footer div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+@media (max-width:640px){
+  .wrap{padding:24px 20px 0}
+  .hero{padding:56px 0 40px}
+  .cols .kind,.cols .status,.row .kind{display:none}
+  .name{font-size:24px}
+  .status{width:auto}
+  .no{width:40px}
+  footer{padding-top:72px}
+}
+@media (prefers-reduced-motion:reduce){a.row{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top mono">
+<span>seb.how / index</span>
+<nav><a href="#about">about</a><a href="https://github.com/Seb5501">github</a></nav>
+</header>
+
+<section id="about" class="hero">
+<h1>seb<span class="dot">.</span>how</h1>
+</section>
+
+<main class="grid">
+<div class="list">
+<div class="cols mono" aria-hidden="true"><span class="no">No.</span><span class="name">Project</span><span class="kind">Kind</span><span class="status">Status</span></div>
+<ol class="rows" aria-label="Projects">
+<li><a class="row on" href="/igp/" data-p="igp"><span class="no mono">001</span><span class="name">Illegal Gun Parts</span><span class="kind mono">game</span><span class="status mono"><i></i>playable</span></a></li>
+<li class="row next"><span class="no mono">002</span><span class="name">Next project</span><span class="kind mono">?</span><span class="status mono">on the bench</span></li>
+<li class="row faint" aria-hidden="true"><span class="no mono">003</span><span class="name">·</span></li>
+</ol>
+</div>
+
+<aside class="preview" aria-live="polite">
+<span class="meta mono" id="pv-meta">001 · v18 · keyboard + mouse</span>
+<a class="shot" id="pv-shot" href="/igp/"><img id="pv-img" src="/img/igp.webp" width="800" height="500" alt="Illegal Gun Parts: a top-down fight with scavs, the player aiming a rifle"></a>
+<p class="desc" id="pv-desc">Top-down shooter. Build every gun from scavenged parts.</p>
+<div class="actions">
+<a class="btn how" id="pv-how" aria-disabled="true" title="Coming soon">How</a>
+<a class="btn play" id="pv-play" href="/igp/">Play</a>
+</div>
+</aside>
+</main>
+
+<footer class="mono"><div><span>made by seb</span><span>1 live · 0 in progress</span></div></footer>
+</div>
+<script>
+// Each project's preview. Add an entry here and a row in the list above; "how" stays dimmed until that page exists.
+const P = {
+  igp: { meta: '001 · v18 · keyboard + mouse', img: '/img/igp.webp', alt: 'Illegal Gun Parts: a top-down fight with scavs, the player aiming a rifle',
+         desc: 'Top-down shooter. Build every gun from scavenged parts.', play: '/igp/', how: null },
+};
+const $ = id => document.getElementById(id);
+function show(key, row) {
+  const p = P[key]; if (!p) return;
+  document.querySelectorAll('a.row').forEach(r => r.classList.toggle('on', r === row));
+  $('pv-meta').textContent = p.meta; $('pv-img').src = p.img; $('pv-img').alt = p.alt; $('pv-desc').textContent = p.desc;
+  $('pv-shot').href = p.play; $('pv-play').href = p.play;
+  const how = $('pv-how');
+  if (p.how) { how.href = p.how; how.removeAttribute('aria-disabled'); how.removeAttribute('title'); }
+  else { how.removeAttribute('href'); how.setAttribute('aria-disabled', 'true'); how.title = 'Coming soon'; }
+}
+document.querySelectorAll('a.row[data-p]').forEach(r => { r.addEventListener('mouseenter', () => show(r.dataset.p, r)); r.addEventListener('focus', () => show(r.dataset.p, r)); });
+</script>
+</body>
+</html>
