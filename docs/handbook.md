@@ -21,14 +21,14 @@ Project-specific details live in each project's own design doc (see Projects).
 ## The map
 | Address | What | Repo | Status |
 |---|---|---|---|
-| seb.how | Homepage: a dark numbered index of all projects with a preview panel | Seb5501/seb-how | Built 2026-12-11; goes live once connected in Cloudflare |
-| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Playable, v18; ready for seb.how, still also on Vercel |
+| seb.how | Homepage: a dark numbered index of all projects with a preview panel | Seb5501/seb-how | Live since 2026-12-11 (needs some polish, later) |
+| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Live, v18 |
 | seb.how/<name> | Each future project at its own short path | seb-<name> | |
 | seb.how/<name>/how (idea) | Optional "how I made it" page per project: what was tried, learned, broken | in the project's repo | Idea, fits the name |
 | (subdomain, e.g. play.seb.how) | Multiplayer services: rooms + relay | inside the game repo or seb-how | Planned |
 
-Old addresses keep working through redirects: seb-igp.vercel.app → seb.how/igp.
-The claude.ai artifact copy of the game is a development preview, not the address to share.
+Old addresses keep working through redirects: seb-igp.vercel.app → seb.how/igp (permanent, via `vercel.json`).
+The claude.ai artifact copy of the game is an old development preview, not the address to share; it's no longer updated each round unless Seb asks.
 
 ## Accounts and ownership
 Everything is owned by Seb's own accounts, with two-factor login turned on, on an email he'll keep for years.
@@ -36,7 +36,7 @@ Everything is owned by Seb's own accounts, with two-factor login turned on, on a
 |---|---|---|---|
 | GitHub (Seb5501) | All code, one repo per project | Free | Pushing to `main` deploys |
 | Cloudflare | Domain, hosting, multiplayer rooms, relay | Free → paid when needed | Target home for everything |
-| Vercel | Current host of the game | Hobby (free) | Non-commercial use only; retire or keep for previews once Cloudflare is live |
+| Vercel | Only redirects the old game address to seb.how/igp | Hobby (free) | Keep the project so old links keep working |
 | Domain seb.how | The one link we share | $20.20/yr at Cloudflare (at cost, same every year) | Bought 2026-12-11; auto-renew on; DNSSEC on (pending → active by itself) |
 
 ## Repos and conventions
@@ -48,7 +48,7 @@ Everything is owned by Seb's own accounts, with two-factor login turned on, on a
 - Seb's standing preferences for anything with an interface: cut obvious or hand-holding text; use the full screen width; menus fit one screen; game text never mentions other games.
 
 ## Hosting plan
-- **Now:** the game is a single static file on Vercel (auto-deploys from GitHub). Since 2026-12-11 Vercel serves the repo's `public/` folder (it picks that folder automatically when it exists), so `vercel.json` redirects `/` to `/igp/`; seb-igp.vercel.app still opens the game.
+- **Live (2026-12-11):** Cloudflare serves seb.how (repo seb-how) and seb.how/igp (repo seb-igp), each deployed by Workers Builds on every push to `main`. Vercel only redirects the old game address (it serves a repo's `public/` folder automatically when one exists, which briefly broke the old link before the redirect).
 - **How it's wired (set up 2026-12-11):** the homepage repo is a Cloudflare Worker named `seb-how` that serves `public/` on the custom domain seb.how. Each project is its own Worker with a route for its path (the game: Worker `seb-igp`, route `seb.how/igp*`); a route beats the custom domain on its path. A project's files sit in folders that mirror its path (the game's are in `public/igp/`). Settings live in each repo's `wrangler.jsonc`; Cloudflare's Workers Builds deploys on every push to `main`.
 - **Adding a project:** new repo `seb-<name>` with its files under `public/<name>/`, a `wrangler.jsonc` with route `seb.how/<name>*`, connect it in Cloudflare; then add a row and a preview entry to the homepage's `index.html`.
 - **Next:** Cloudflare hosts everything under seb.how. Each project is its own Cloudflare Worker deployed from its repo; path rules send seb.how/<name>* to that project and everything else to the homepage. Requests to static files are free and unlimited there. HTTPS comes free from Cloudflare (.how doesn't force it like .dev, so we turn on "Always use HTTPS").
@@ -101,6 +101,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-11** **Bought seb.how** ($20.20/yr, same every year): 3 letters, cheap, and "how" fits the learning goal (optional "how I made it" pages). Auto-renew on, DNSSEC on. Trademark notice for SEB (bank) accepted; rules recorded above.
 - **2026-12-11** Homepage repo will be `seb-how`. Claude can't create GitHub repos from its workspace, so Seb creates it empty and attaches it.
 
+- **2026-12-11** Seb connected both repos in Cloudflare; seb.how and seb.how/igp are live. The old Vercel address redirects permanently to seb.how/igp; the game repo no longer keeps a root copy of the game (the built game is `public/igp/index.html`). Releasing a game round is now: build, test, push (Cloudflare deploys), update the design doc here and in the repo.
 - **2026-12-11** Homepage: Seb picked the dark index and edited it; built as plain HTML/CSS in `seb-how` (no build step), fonts self-hosted, share previews for the homepage and the game, a 404 page. The game repo got its Cloudflare settings (`wrangler.jsonc`, `worker.js`, `public/igp/`) and share tags; Vercel keeps serving it until the move is checked.
 
 ## Open questions and small to-dos
@@ -110,6 +111,5 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - Decide on www.seb.how: redirect it to seb.how, or leave it unused.
 
 ## Next steps
-1. Seb: connect both repos in Cloudflare (Workers & Pages → import a repository): `seb-how` first, then `seb-igp`, with Claude's step-by-step. Check seb.how and seb.how/igp, turn on "Always use HTTPS". DNSSEC should show active by now.
-2. Claude: once seb.how/igp works, redirect seb-igp.vercel.app there and remove the Vercel copy.
-3. Multiplayer step 1 for the game.
+1. Focus on the game (Seb, 2026-12-11); seb.how polish waits.
+2. Multiplayer step 1 for the game, unless Seb brings new playtest notes first.
