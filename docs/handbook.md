@@ -48,7 +48,7 @@ Everything is owned by Seb's own accounts, with two-factor login turned on, on a
 - Seb's standing preferences for anything with an interface: cut obvious or hand-holding text; use the full screen width; menus fit one screen; game text never mentions other games.
 
 ## Hosting plan
-- **Now:** the game is a single static file on Vercel (auto-deploys from GitHub).
+- **Now:** the game is a single static file on Vercel (auto-deploys from GitHub). Since 2026-12-11 Vercel serves the repo's `public/` folder (it picks that folder automatically when it exists), so `vercel.json` redirects `/` to `/igp/`; seb-igp.vercel.app still opens the game.
 - **How it's wired (set up 2026-12-11):** the homepage repo is a Cloudflare Worker named `seb-how` that serves `public/` on the custom domain seb.how. Each project is its own Worker with a route for its path (the game: Worker `seb-igp`, route `seb.how/igp*`); a route beats the custom domain on its path. A project's files sit in folders that mirror its path (the game's are in `public/igp/`). Settings live in each repo's `wrangler.jsonc`; Cloudflare's Workers Builds deploys on every push to `main`.
 - **Adding a project:** new repo `seb-<name>` with its files under `public/<name>/`, a `wrangler.jsonc` with route `seb.how/<name>*`, connect it in Cloudflare; then add a row and a preview entry to the homepage's `index.html`.
 - **Next:** Cloudflare hosts everything under seb.how. Each project is its own Cloudflare Worker deployed from its repo; path rules send seb.how/<name>* to that project and everything else to the homepage. Requests to static files are free and unlimited there. HTTPS comes free from Cloudflare (.how doesn't force it like .dev, so we turn on "Always use HTTPS").
