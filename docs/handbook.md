@@ -59,7 +59,7 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 
 **Branches and releases**
 - Only `main` deploys to seb.how. Workstreams push to their own branch (`multiplayer`, `feature-<name>`), never to `main`.
-- With Cloudflare's "Builds for non-production branches" on, every branch gets its own preview link, so Seb can test a round before it goes live (Seb to switch on for seb-igp: Settings > Build > Branch control).
+- Every branch gets its own preview link, so Seb can test a round before it goes live. Setting for seb-igp: Settings > Builds > **Previews Base** tab: "Builds for Preview branches" (on) plus **Enable Preview URLs**. The link is `<branch>-seb-igp.<subdomain>.workers.dev/igp/`: public but hidden from search engines, with its own empty rooms. Previews don't inherit production settings: if rooms don't connect on the first preview, the room binding needs a `previews` block in `wrangler.jsonc`.
 - At the start of each round a workstream brings in the latest `main`, so it never falls far behind.
 - A round is ready when every test suite passes on the branch, solo plays as before, and its notes are written. The workstream says so; Seb tells the main chat "review <branch>".
 - The main chat reviews the changes, reruns the tests, merges into `main` (which deploys), gives it the next version number and writes the changelog. Only the main chat gives out version numbers, so two chats never both ship a "v20".
@@ -149,5 +149,5 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 ## Next steps
 1. Focus on the game (Seb, 2026-12-11); seb.how polish waits.
 2. Seb playtests v19 on seb.how/igp and asks friends about personal vs first-to-grab loot.
-3. Seb switches on branch previews for seb-igp in Cloudflare, and tells the multiplayer chat to re-read this handbook and work on the `multiplayer` branch.
+3. Seb clicks Enable Preview URLs for seb-igp (Previews Base tab), and tells the multiplayer chat to re-read this handbook and work on the `multiplayer` branch. The main chat checks the first branch preview.
 4. Multiplayer step 1 (connection test page), in the multiplayer chat.
