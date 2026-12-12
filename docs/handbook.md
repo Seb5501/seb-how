@@ -73,14 +73,14 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 **Workstreams**
 | Workstream | Chat | Branch | Status | Brief |
 |---|---|---|---|---|
-| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Step 1 live at seb.how/igp/nettest; branch reviewed and merged by the main chat 2026-12-12 (previews binding, notes). Next: Seb and a friend test step 1; step 2 round 1 ("the player" becomes a list) on the branch | Plans in progress below + the walkthrough doc + `docs/notes-multiplayer.md` |
+| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Step 1 live at seb.how/igp/nettest; branch reviewed and merged by the main chat 2026-12-12 (previews binding, notes). Tested 2026-12-12: the friend couldn't link directly. Next: the relay (one small round), then step 2 round 1 ("the player" becomes a list) | Plans in progress below + the walkthrough doc + `docs/notes-multiplayer.md` |
 
 ## Hosting plan
 - **Live (2026-12-11):** Cloudflare serves seb.how (repo seb-how) and seb.how/igp (repo seb-igp), each deployed by Workers Builds on every push to `main`. Vercel only redirects the old game address (it serves a repo's `public/` folder automatically when one exists, which briefly broke the old link before the redirect).
 - **How it's wired (set up 2026-12-11):** the homepage repo is a Cloudflare Worker named `seb-how` that serves `public/` on the custom domain seb.how. Each project is its own Worker with a route for its path (the game: Worker `seb-igp`, route `seb.how/igp*`); a route beats the custom domain on its path. A project's files sit in folders that mirror its path (the game's are in `public/igp/`). Settings live in each repo's `wrangler.jsonc`; Cloudflare's Workers Builds deploys on every push to `main`.
 - **Adding a project:** new repo `seb-<name>` with its files under `public/<name>/`, a `wrangler.jsonc` with route `seb.how/<name>*`, connect it in Cloudflare; then add a row and a preview entry to the homepage's `index.html`.
 - **Next:** Cloudflare hosts everything under seb.how. Each project is its own Cloudflare Worker deployed from its repo; path rules send seb.how/<name>* to that project and everything else to the homepage. Requests to static files are free and unlimited there. HTTPS comes free from Cloudflare (.how doesn't force it like .dev, so we turn on "Always use HTTPS").
-- **Multiplayer services:** Cloudflare Durable Objects for rooms (one object per game room; the Workers Free plan includes 100,000 requests a day, the $5/month plan when needed). Cloudflare TURN for a relay is left out for now (Seb, 2026-12-12); if added: first 1,000 GB a month free, then $0.05/GB.
+- **Multiplayer services:** Cloudflare Durable Objects for rooms (one object per game room; the Workers Free plan includes 100,000 requests a day, the $5/month plan when needed). Cloudflare TURN for the relay, added after the first friend test (2026-12-12): first 1,000 GB a month free, then $0.05/GB.
 - **Protection from day one:** spending limits and alerts on every paid service; short-lived relay passwords per game; rate limits on creating rooms.
 
 ## Plans in progress
@@ -90,6 +90,7 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 - Steps: (1) investigation + throwaway prototype + design decisions; (2) rework the game for several players, single-player kept working; (3) online play: sync, invite links, reconnects, non-pausing menus, scaling.
 - **Decided (Seb, 2026-12-12):** loot personal for now (Seb is asking friends; drops carry an owner tag so first-to-grab stays a small switch); gold and gems: everyone gets the same amount, spends their own (as in Risk of Rain 2); ammo personal; mission rewards follow those rules, but the data drives give the whole group one shared synergy recipe so they team up to build it; downed and revive; join at the start or at the Hideout; shops personal; friendly fire off; Risk of Rain 2 player scaling. Agreed with the game-changes table as written.
 - **No relay for now (Seb, 2026-12-12):** players who can't connect directly try another network. Rooms (signaling) and Cloudflare's free STUN are still needed. Step 1 will show whether any of Seb's friends need the relay; adding it later is small.
+- **Relay goes in (2026-12-12, night):** in the first real test Seb's friend couldn't open a direct link (a strict network on one side, likely an internet provider sharing one public address among many customers). Seb had said "if you think it's essential we could make it anyways"; the main chat judged it essential for sharing with friends. Plan: the multiplayer chat builds it in one small round on its branch (direct link first, relay only as a fallback; short-lived relay passwords handed out only to seb.how pages, with a rate limit); Seb creates a Cloudflare TURN key and adds its two values as Worker secrets (about 5 minutes, the multiplayer chat gives the clicks); the main chat reviews and merges it, since it doesn't touch the game, so it can be tested on seb.how/igp/nettest with production's secrets only. Cost: first 1,000 GB a month free, then $0.05/GB, only for players whose direct link fails; a billing alert in Cloudflare is recommended.
 - **Walkthrough (2026-12-12):** https://claude.ai/artifact/8tw8Do6mS1dGbrJcrqgr7Q — who does what, how players find each other, network traffic and smoothing, game changes, costs and risks, and a table of design decisions with recommendations (personal loot and gold, downed-and-revive, join at start or Hideout, friendly fire off, Risk of Rain 2 player scaling). Seb's choices are in its decisions table.
 
 ### If it ever makes money (direction agreed 2026-12-11; not a goal, see About Seb)
@@ -141,6 +142,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-12** This chat is the main chat and coordinator; multiplayer runs in its own chat. Work across chats follows "How we work across chats": big or shared-system work gets its own chat and branch, designed here first; only `main` deploys and only the main chat merges into it; one writer per shared doc.
 - **2026-12-12** (multiplayer chat) The multiplayer rooms live inside the game's own Worker at `seb.how/igp/room/<CODE>`, not on a `play.seb.how` subdomain: same address as the page (no cross-site rules), nothing extra to set up in Cloudflare, and they deploy with the game. The room class can move to a shared Worker if another project ever needs rooms. The `multiplayer` branch already adds the `previews` block for the room binding, so branch previews get working rooms.
 - **2026-12-12** Main chat reviewed the multiplayer branch and the live room service (no blocking issues; two notes for step 3 in the design doc) and merged it with v19.1 (data drives fix, steadier tests). Seb gave the main chat access to his PC overnight to check on the multiplayer chat while he sleeps.
+- **2026-12-12** (night, main chat; Seb asleep and had asked it to check on the multiplayer chat) First friend test of step 1: no direct link between the two homes. The multiplayer chat recommended the relay and asked Seb. The main chat decided yes, under Seb's earlier condition (essential → add it anyway): see Plans in progress. The main chat couldn't pass this to the multiplayer chat overnight (Claude in Chrome not connected, the Claude app can't be driven), so Seb relays it in the morning.
 
 ## Open questions and small to-dos
 - The "about" link points at the top of the page, which has no about text since the intro line was removed. Add a short line, or drop the link? (Also helps the "obviously personal" trademark rule.)
@@ -149,7 +151,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - Decide on www.seb.how: redirect it to seb.how, or leave it unused.
 
 ## Next steps
-1. Focus on the game (Seb, 2026-12-11); seb.how polish waits.
-2. Seb playtests v19 on seb.how/igp and asks friends about personal vs first-to-grab loot.
-3. Seb clicks Enable Preview URLs for seb-igp (Previews Base tab), and tells the multiplayer chat to re-read this handbook and work on the `multiplayer` branch. The main chat checks the first branch preview.
-4. Multiplayer step 1 (connection test page), in the multiplayer chat.
+1. Seb tells the multiplayer chat to build the relay (message ready in the main chat), then creates the Cloudflare TURN key when it gives the clicks.
+2. The main chat reviews and merges the relay round; Seb and the friend test again on seb.how/igp/nettest.
+3. The multiplayer chat starts step 2 round 1 ("the player" becomes a list) on its branch.
+4. Seb playtests v19.1 and asks friends about personal vs first-to-grab loot. Enable Preview URLs for seb-igp (Previews Base tab) if not done yet.
