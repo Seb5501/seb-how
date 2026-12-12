@@ -73,7 +73,7 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 **Workstreams**
 | Workstream | Chat | Branch | Status | Brief |
 |---|---|---|---|---|
-| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Step 1 (connection test) next | Plans in progress below + the walkthrough doc |
+| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` (from step 2) | Step 1 live at seb.how/igp/nettest (pushed to `main` on 2026-12-12 before these rules; checked by the main chat: game file unchanged, deploy OK). Next: Seb and a friend test it | Plans in progress below + the walkthrough doc |
 
 ## Hosting plan
 - **Live (2026-12-11):** Cloudflare serves seb.how (repo seb-how) and seb.how/igp (repo seb-igp), each deployed by Workers Builds on every push to `main`. Vercel only redirects the old game address (it serves a repo's `public/` folder automatically when one exists, which briefly broke the old link before the redirect).
