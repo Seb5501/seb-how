@@ -78,7 +78,7 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 **Workstreams**
 | Workstream | Chat | Branch | Status | Brief |
 |---|---|---|---|---|
-| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Step 1 live at seb.how/igp/nettest. Step 2 rounds 1-2 merged as v20 (2026-12-12). Now: the relay (Seb makes the TURN key), then rounds 3-4 | Plans in progress below + the walkthrough doc + `docs/notes-multiplayer.md` |
+| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Step 1 live at seb.how/igp/nettest. Step 2 rounds 1-2 merged as v20; the relay merged 2026-12-12 (live once Seb adds the TURN key). Round 3 on the branch, round 4 next. Hourly check today: scheduled task "Hourly check on the multiplayer chat (today)" | Plans in progress below + the walkthrough doc + `docs/notes-multiplayer.md` |
 
 ## Hosting plan
 - **Live (2026-12-11):** Cloudflare serves seb.how (repo seb-how) and seb.how/igp (repo seb-igp), each deployed by Workers Builds on every push to `main`. Vercel only redirects the old game address (it serves a repo's `public/` folder automatically when one exists, which briefly broke the old link before the redirect).
@@ -149,6 +149,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-12** Main chat reviewed the multiplayer branch and the live room service (no blocking issues; two notes for step 3 in the design doc) and merged it with v19.1 (data drives fix, steadier tests). Seb gave the main chat access to his PC overnight to check on the multiplayer chat while he sleeps.
 - **2026-12-12** (night, main chat; Seb asleep and had asked it to check on the multiplayer chat) First friend test of step 1: no direct link between the two homes. The multiplayer chat recommended the relay and asked Seb. The main chat decided yes, under Seb's earlier condition (essential → add it anyway): see Plans in progress. The main chat couldn't pass this to the multiplayer chat overnight (Claude in Chrome not connected, the Claude app can't be driven), so Seb relays it in the morning.
 - **2026-12-12** (morning) Overnight, the multiplayer chat built step 2 rounds 1 and 2 on its branch, then stopped at about 05:00 on the plan's usage limit. The main chat's hourly check-ins never ran: a message scheduled back into a chat (send_later) only arrives when that chat is in use again, so nothing was reviewed until Seb woke. Lessons: for unattended work, a scheduled task (a fresh session that reads this handbook) is the reliable way to check in; and two chats working hard at once share one usage allowance, so plan big overnight jobs for one chat at a time. Rounds 1-2 reviewed in the morning (every suite, solo identical over four seeded runs, about 8% slower game logic) and merged as v20.
+- **2026-12-12** Seb asked for an hourly check of the multiplayer chat for the rest of today: a scheduled task tied to Seb's computer (runs about :03 past each hour, 12:03-23:03), which looks at the chat in Chrome and gives it its next task from the plan only if it's idle and the work doesn't need Seb. It never approves prompts, merges or touches Cloudflare; reviews and merges stay with the main chat. The relay round was reviewed and merged the same morning.
 
 ## Open questions and small to-dos
 - The "about" link points at the top of the page, which has no about text since the intro line was removed. Add a short line, or drop the link? (Also helps the "obviously personal" trademark rule.)
@@ -157,7 +158,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - Decide on www.seb.how: redirect it to seb.how, or leave it unused.
 
 ## Next steps
-1. The multiplayer chat finishes the relay; Seb creates the Cloudflare TURN key and the two Worker secrets with its clicks; the main chat reviews and merges; Seb and the friend test again on seb.how/igp/nettest.
-2. Seb plays v20 solo (should feel identical) and tries a bot teammate (Esc > Prototype dev tools > Add a bot teammate); confirms or changes the multiplayer chat's "decisions to confirm" (design doc, Online co-op).
-3. The multiplayer chat builds step 2 rounds 3 and 4 on its branch; the main chat reviews and merges each.
-4. Seb asks friends about personal vs first-to-grab loot. (Done 2026-12-12: branch Preview URLs on, $5 billing alert.)
+1. Seb adds the relay key (Cloudflare: Realtime > TURN Server > create key; then seb-igp > Settings > Variables and Secrets: secrets TURN_KEY_ID and TURN_KEY_API_TOKEN), then tests seb.how/igp/nettest/?relay=force in two windows, then with the friend.
+2. Seb plays v20 solo (should feel identical) and tries a bot teammate (Esc > Prototype dev tools > Add a bot teammate); confirms or changes the "decisions to confirm" (design doc, Online co-op; more in `docs/notes-multiplayer.md`).
+3. The main chat reviews and merges round 3 when the multiplayer chat says it's ready, then round 4.
+4. Seb asks friends about personal vs first-to-grab loot.
