@@ -163,4 +163,3 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 2. Seb plays v21 solo (should feel identical) and with bot teammates (Esc > Prototype dev tools > Add a bot teammate, in the first 20 s of a run or in the Hideout); confirms or changes the decisions to confirm (design doc, Online co-op).
 3. Seb says go (or not) for step 3, online play; the main chat writes its brief first.
 4. Seb asks friends about personal vs first-to-grab loot (`LOOT.mode` switches it).
-5. Fix v9's luck-dependent bounty-beacon check (main chat).
