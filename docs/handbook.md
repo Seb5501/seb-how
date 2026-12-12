@@ -152,10 +152,10 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-12** Seb asked for an hourly check of the multiplayer chat for the rest of today: a scheduled task tied to Seb's computer (runs about :03 past each hour, 12:03-23:03), which looks at the chat in Chrome and gives it its next task from the plan only if it's idle and the work doesn't need Seb. It never approves prompts, merges or touches Cloudflare; reviews and merges stay with the main chat. The relay round was reviewed and merged the same morning.
 - **2026-12-12** (afternoon) Step 2 complete: the main chat reviewed rounds 3 and 4 (every suite, solo identical over four seeded runs, frame time unchanged) and merged them as v21 while Seb was away. Step 3 (online play) waits for Seb's go.
 - **2026-12-12** (15:30, Seb from his phone) Step 3 (online play) goes ahead now. Seb's decisions: the shooter's screen decides player hits on enemies, the host everything else; the van waits until every player is ready; a friend joining in the Hideout starts with the group's lowest gold and gems. Still open: relay secrets on branch previews (needs Seb's PC). Details in the design doc's step 3 brief.
+- **2026-12-12** (afternoon, Seb away from his PC) The game's fonts are now self-hosted like the homepage's (IGP v21.1): opening the game no longer contacts Google. WOFF instead of WOFF2 because the workspace can't install the compressor; same look, about 95 KB in all. The multiplayer branch should merge `main` before its next round (two small file changes).
 
 ## Open questions and small to-dos
 - The "about" link points at the top of the page, which has no about text since the intro line was removed. Add a short line, or drop the link? (Also helps the "obviously personal" trademark rule.)
-- The game still loads its fonts (Black Ops One, Chakra Petch) from Google; self-host them like the homepage's.
 - "How I made it" pages (seb.how/<name>/how), starting with the game.
 - Decide on www.seb.how: redirect it to seb.how, or leave it unused.
 
