@@ -42,10 +42,38 @@ Everything is owned by Seb's own accounts, with two-factor login turned on, on a
 ## Repos and conventions
 - Repo names: `seb-<project>` (seb-igp, seb-how for the homepage, …).
 - Each repo: `src/` (source), `docs/` (its design doc and notes), `test/` (automated checks), a one-step build, and the built site committed or produced by the host's build.
-- `main` is live: every push deploys. Bigger changes get tested before they're pushed.
+- `main` is live: every push deploys. Only the main chat pushes to `main` (see How we work across chats). Bigger changes get tested before they're pushed.
 - Commit messages end with the session attribution lines given in each session.
 - Routing, redirects and build settings are files in the repo (e.g. `wrangler.jsonc`), so moving hosts never depends on remembering dashboard clicks.
 - Seb's standing preferences for anything with an interface: cut obvious or hand-holding text; use the full screen width; menus fit one screen; game text never mentions other games.
+
+## How we work across chats (set up 2026-12-12)
+Chats can't see each other; they share only these docs and the repos, and Seb carries messages between them. These rules keep them from stepping on each other.
+- **The main chat** (coordinator, "co-leader"): plans and decides with Seb, runs playtest rounds on `main`, writes the briefs for other chats, reviews and merges their work, gives out version numbers and keeps the shared docs.
+- **Workstream chats**: one per big piece of work, each on its own branch, started from a brief written by the main chat (goal, decisions already made, what not to touch, when it's done).
+
+**Where work goes**
+- **Main chat, on `main`:** playtest notes, balance, fixes, small features (one round, few files).
+- **A new workstream chat, on its own branch:** anything that spans several rounds or reworks a shared system (players, enemies, guns and parts, the Hideout, saving). The design is discussed and decided in the main chat first; the brief carries it over.
+- **One rework of a shared system at a time.** While multiplayer reworks the player code, other big changes to players, enemies or menus wait, or join the multiplayer workstream. Self-contained features (a new mission, boss, legendary, store) can run alongside on their own branch.
+
+**Branches and releases**
+- Only `main` deploys to seb.how. Workstreams push to their own branch (`multiplayer`, `feature-<name>`), never to `main`.
+- With Cloudflare's "Builds for non-production branches" on, every branch gets its own preview link, so Seb can test a round before it goes live (Seb to switch on for seb-igp: Settings > Build > Branch control).
+- At the start of each round a workstream brings in the latest `main`, so it never falls far behind.
+- A round is ready when every test suite passes on the branch, solo plays as before, and its notes are written. The workstream says so; Seb tells the main chat "review <branch>".
+- The main chat reviews the changes, reruns the tests, merges into `main` (which deploys), gives it the next version number and writes the changelog. Only the main chat gives out version numbers, so two chats never both ship a "v20".
+
+**Docs: one writer each**
+- Only the main chat edits the handbook (except the decision log), the design docs (repo and Project) and other Project docs.
+- Any chat may add lines to the decision log below, after re-reading the handbook right before writing (the Project refuses to overwrite text a chat hasn't seen).
+- Workstreams keep their working notes in their branch, in `docs/notes-<workstream>.md`; the main chat folds them into the design doc when it merges.
+- Every chat reads this handbook when it starts. A chat that's already running re-reads it when Seb asks.
+
+**Workstreams**
+| Workstream | Chat | Branch | Status | Brief |
+|---|---|---|---|---|
+| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Step 1 (connection test) next | Plans in progress below + the walkthrough doc |
 
 ## Hosting plan
 - **Live (2026-12-11):** Cloudflare serves seb.how (repo seb-how) and seb.how/igp (repo seb-igp), each deployed by Workers Builds on every push to `main`. Vercel only redirects the old game address (it serves a repo's `public/` folder automatically when one exists, which briefly broke the old link before the redirect).
@@ -110,6 +138,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-12** IGP v19 shipped (uplink easier, supply drop fairer, vault as three lock puzzles in a non-pausing panel). Seb's uplink note asked for draining at half the charging speed, but it already drained slower than that, so the literal change would have made it harder; we halved the existing drain instead and flagged it to Seb.
 - **2026-12-12** Multiplayer walkthrough written as a Claude doc (link under Plans in progress), so Seb can comment and choose inline.
 - **2026-12-12** Multiplayer design decisions made by Seb (see Plans in progress), and no relay for now: Seb would rather friends who can't connect directly try another network. Claude's view: fine for testing with friends; roughly one connection in five needs a relay on the wider internet, so revisit before sharing widely.
+- **2026-12-12** This chat is the main chat and coordinator; multiplayer runs in its own chat. Work across chats follows "How we work across chats": big or shared-system work gets its own chat and branch, designed here first; only `main` deploys and only the main chat merges into it; one writer per shared doc.
 
 ## Open questions and small to-dos
 - The "about" link points at the top of the page, which has no about text since the intro line was removed. Add a short line, or drop the link? (Also helps the "obviously personal" trademark rule.)
@@ -120,4 +149,5 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 ## Next steps
 1. Focus on the game (Seb, 2026-12-11); seb.how polish waits.
 2. Seb playtests v19 on seb.how/igp and asks friends about personal vs first-to-grab loot.
-3. Multiplayer step 1 (connection test page), unless Seb brings new playtest notes first.
+3. Seb switches on branch previews for seb-igp in Cloudflare, and tells the multiplayer chat to re-read this handbook and work on the `multiplayer` branch.
+4. Multiplayer step 1 (connection test page), in the multiplayer chat.
