@@ -22,7 +22,7 @@ Project-specific details live in each project's own design doc (see Projects).
 | Address | What | Repo | Status |
 |---|---|---|---|
 | seb.how | Homepage: a dark numbered index of all projects with a preview panel | Seb5501/seb-how | Live since 2026-12-11 (needs some polish, later) |
-| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Live, v21 (co-op step 2 done, bots via dev tools); co-op connection test at /igp/nettest |
+| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Live, v22: online co-op for 2-4 ("Play with friends", invite links); connection test at /igp/nettest |
 | seb.how/<name> | Each future project at its own short path | seb-<name> | |
 | seb.how/<name>/how (idea) | Optional "how I made it" page per project: what was tried, learned, broken | in the project's repo | Idea, fits the name |
 | seb.how/igp/room/<CODE> | Multiplayer rooms (signaling only), inside the game's Worker | Seb5501/seb-igp | Live since 2026-12-12 |
@@ -78,7 +78,7 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 **Workstreams**
 | Workstream | Chat | Branch | Status | Brief |
 |---|---|---|---|---|
-| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Step 1 live (seb.how/igp/nettest, relay live). Step 2 complete (v20, v21). Step 3 (online play) started 2026-12-12 15:30 | Design doc "Step 3 brief" + the walkthrough doc + `docs/notes-multiplayer.md` |
+| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Steps 1-3 merged: connection test and relay, co-op groundwork (v20, v21), online play (v22). Waiting for Seb's friend test; no work queued | Design doc "Step 3 brief" + the walkthrough doc + `docs/notes-multiplayer.md` |
 
 ## Hosting plan
 - **Live (2026-12-11):** Cloudflare serves seb.how (repo seb-how) and seb.how/igp (repo seb-igp), each deployed by Workers Builds on every push to `main`. Vercel only redirects the old game address (it serves a repo's `public/` folder automatically when one exists, which briefly broke the old link before the redirect).
@@ -153,6 +153,8 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-12** (afternoon) Step 2 complete: the main chat reviewed rounds 3 and 4 (every suite, solo identical over four seeded runs, frame time unchanged) and merged them as v21 while Seb was away. Step 3 (online play) waits for Seb's go.
 - **2026-12-12** (15:30, Seb from his phone) Step 3 (online play) goes ahead now. Seb's decisions: the shooter's screen decides player hits on enemies, the host everything else; the van waits until every player is ready; a friend joining in the Hideout starts with the group's lowest gold and gems. Still open: relay secrets on branch previews (needs Seb's PC). Details in the design doc's step 3 brief.
 - **2026-12-12** (afternoon, Seb away from his PC) The game's fonts are now self-hosted like the homepage's (IGP v21.1): opening the game no longer contacts Google. WOFF instead of WOFF2 because the workspace can't install the compressor; same look, about 95 KB in all. The multiplayer branch should merge `main` before its next round (two small file changes).
+- **2026-12-12** (evening) Step 3 (online play) reviewed and merged as IGP v22. Every game suite passes, solo identical over four seeded runs, frame time unchanged; the online tests ran in the main chat's workspace for the first time through a stand-in for the room server (`test/fake_room.py`, since that workspace has no wrangler), and a live two-page check on seb.how worked. Two fixes at the merge: the lobby's starter guns from the host now get the same check as every other item (a tampered host page could have put markup on a friend's screen), and a v19 test no longer depends on where lockers fall. Known and accepted for friends: each screen decides its own movement and hits, so a tampered page could cheat.
+- **2026-12-12** (19:24, Seb) The portal doesn't wait for every player: whoever uses it after the boss takes the group through. Only the van has a ready check.
 
 ## Open questions and small to-dos
 - The "about" link points at the top of the page, which has no about text since the intro line was removed. Add a short line, or drop the link? (Also helps the "obviously personal" trademark rule.)
@@ -160,7 +162,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - Decide on www.seb.how: redirect it to seb.how, or leave it unused.
 
 ## Next steps
-1. Seb tests seb.how/igp/nettest with the friend again (relay live and checked 2026-12-12 12:05).
-2. Seb plays v21 solo (should feel identical) and with bot teammates (Esc > Prototype dev tools > Add a bot teammate, in the first 20 s of a run or in the Hideout); confirms or changes the decisions to confirm (design doc, Online co-op).
-3. Step 3 runs in the multiplayer chat (started 2026-12-12 15:30); the main chat reviews and merges each round. Open: add the relay secrets to the Previews Base so friends can test rounds before they go live (Seb, at his PC).
-4. Seb asks friends about personal vs first-to-grab loot (`LOOT.mode` switches it).
+1. Seb and a friend play a run online from two homes: seb.how/igp > Play with friends > Copy invite link (step 3's finish line). If something breaks, note what each screen showed; the lobby shows each friend's link (direct or relay).
+2. Seb confirms or changes the multiplayer decisions to confirm (design doc, Online co-op; the full list at the top of `docs/notes-multiplayer.md`).
+3. Seb asks friends about personal vs first-to-grab loot (`LOOT.mode` switches it).
+4. Optional: the relay secrets on the Previews Base (Seb, at his PC), only if friends should test future rounds before they go live.
