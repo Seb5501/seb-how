@@ -78,7 +78,7 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 **Workstreams**
 | Workstream | Chat | Branch | Status | Brief |
 |---|---|---|---|---|
-| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Step 1 live at seb.how/igp/nettest. Step 2 rounds 1-2 merged as v20; the relay merged 2026-12-12 (live once Seb adds the TURN key). Round 3 on the branch, round 4 next. Hourly check today: scheduled task "Hourly check on the multiplayer chat (today)" | Plans in progress below + the walkthrough doc + `docs/notes-multiplayer.md` |
+| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Step 1 live at seb.how/igp/nettest. Step 2 rounds 1-2 merged as v20; the relay merged and live 2026-12-12. Round 3 on the branch, round 4 next. Hourly check today: scheduled task "Hourly check on the multiplayer chat (today)" | Plans in progress below + the walkthrough doc + `docs/notes-multiplayer.md` |
 
 ## Hosting plan
 - **Live (2026-12-11):** Cloudflare serves seb.how (repo seb-how) and seb.how/igp (repo seb-igp), each deployed by Workers Builds on every push to `main`. Vercel only redirects the old game address (it serves a repo's `public/` folder automatically when one exists, which briefly broke the old link before the redirect).
@@ -158,7 +158,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - Decide on www.seb.how: redirect it to seb.how, or leave it unused.
 
 ## Next steps
-1. Seb adds the relay key (Cloudflare: Realtime > TURN Server > create key; then seb-igp > Settings > Variables and Secrets: secrets TURN_KEY_ID and TURN_KEY_API_TOKEN), then tests seb.how/igp/nettest/?relay=force in two windows, then with the friend.
+1. Seb tests seb.how/igp/nettest with the friend again (relay live and checked 2026-12-12 12:05: Link "Relay", 123 ms, 0% lost).
 2. Seb plays v20 solo (should feel identical) and tries a bot teammate (Esc > Prototype dev tools > Add a bot teammate); confirms or changes the "decisions to confirm" (design doc, Online co-op; more in `docs/notes-multiplayer.md`).
 3. The main chat reviews and merges round 3 when the multiplayer chat says it's ready, then round 4.
 4. Seb asks friends about personal vs first-to-grab loot.
