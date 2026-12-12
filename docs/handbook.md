@@ -22,7 +22,7 @@ Project-specific details live in each project's own design doc (see Projects).
 | Address | What | Repo | Status |
 |---|---|---|---|
 | seb.how | Homepage: a dark numbered index of all projects with a preview panel | Seb5501/seb-how | Live since 2026-12-11 (needs some polish, later) |
-| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Live, v18 |
+| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Live, v19 |
 | seb.how/<name> | Each future project at its own short path | seb-<name> | |
 | seb.how/<name>/how (idea) | Optional "how I made it" page per project: what was tried, learned, broken | in the project's repo | Idea, fits the name |
 | (subdomain, e.g. play.seb.how) | Multiplayer services: rooms + relay | inside the game repo or seb-how | Planned |
@@ -61,6 +61,7 @@ Everything is owned by Seb's own accounts, with two-factor login turned on, on a
 - Built for up to 4 from the start, tested mostly with 2.
 - Steps: (1) investigation + throwaway prototype + design decisions; (2) rework the game for several players, single-player kept working; (3) online play: sync, invite links, reconnects, non-pausing menus, scaling.
 - Open design questions: shared or separate loot and gold, reviving, the hideout with several players, difficulty scaling by player count.
+- **Walkthrough (2026-12-12):** https://claude.ai/artifact/8tw8Do6mS1dGbrJcrqgr7Q — who does what, how players find each other, network traffic and smoothing, game changes, costs and risks, and a table of design decisions with recommendations (personal loot and gold, downed-and-revive, join at start or Hideout, friendly fire off, Risk of Rain 2 player scaling). Waiting for Seb's choices; first question left as a comment: personal or shared loot.
 
 ### If it ever makes money (direction agreed 2026-12-11; not a goal, see About Seb)
 - Free web version on seb.how to build an audience; ads or a game portal for reach later.
@@ -104,6 +105,10 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-11** Seb connected both repos in Cloudflare; seb.how and seb.how/igp are live. The old Vercel address redirects permanently to seb.how/igp; the game repo no longer keeps a root copy of the game (the built game is `public/igp/index.html`). Releasing a game round is now: build, test, push (Cloudflare deploys), update the design doc here and in the repo.
 - **2026-12-11** Homepage: Seb picked the dark index and edited it; built as plain HTML/CSS in `seb-how` (no build step), fonts self-hosted, share previews for the homepage and the game, a 404 page. The game repo got its Cloudflare settings (`wrangler.jsonc`, `worker.js`, `public/igp/`) and share tags; Vercel keeps serving it until the move is checked.
 
+- **2026-12-12** Game rounds ship straight to seb.how/igp: build, test, push. No more claude.ai game artifact (Seb: "lets not waste time in the artifact"). The design doc's artifact link stays only as the v18 snapshot.
+- **2026-12-12** IGP v19 shipped (uplink easier, supply drop fairer, vault as three lock puzzles in a non-pausing panel). Seb's uplink note asked for draining at half the charging speed, but it already drained slower than that, so the literal change would have made it harder; we halved the existing drain instead and flagged it to Seb.
+- **2026-12-12** Multiplayer walkthrough written as a Claude doc (link under Plans in progress), so Seb can comment and choose inline.
+
 ## Open questions and small to-dos
 - The "about" link points at the top of the page, which has no about text since the intro line was removed. Add a short line, or drop the link? (Also helps the "obviously personal" trademark rule.)
 - The game still loads its fonts (Black Ops One, Chakra Petch) from Google; self-host them like the homepage's.
@@ -112,4 +117,5 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 
 ## Next steps
 1. Focus on the game (Seb, 2026-12-11); seb.how polish waits.
-2. Multiplayer step 1 for the game, unless Seb brings new playtest notes first.
+2. Seb playtests v19 on seb.how/igp and picks the multiplayer design decisions (in the walkthrough doc).
+3. Multiplayer step 1 (connection test page), unless Seb brings new playtest notes first.
