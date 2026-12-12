@@ -22,7 +22,7 @@ Project-specific details live in each project's own design doc (see Projects).
 | Address | What | Repo | Status |
 |---|---|---|---|
 | seb.how | Homepage: a dark numbered index of all projects with a preview panel | Seb5501/seb-how | Live since 2026-12-11 (needs some polish, later) |
-| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Live, v19.1; co-op connection test at /igp/nettest |
+| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Live, v20 (co-op groundwork, bots via dev tools); co-op connection test at /igp/nettest |
 | seb.how/<name> | Each future project at its own short path | seb-<name> | |
 | seb.how/<name>/how (idea) | Optional "how I made it" page per project: what was tried, learned, broken | in the project's repo | Idea, fits the name |
 | seb.how/igp/room/<CODE> | Multiplayer rooms (signaling only), inside the game's Worker | Seb5501/seb-igp | Live since 2026-12-12 |
@@ -73,7 +73,7 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 **Workstreams**
 | Workstream | Chat | Branch | Status | Brief |
 |---|---|---|---|---|
-| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Step 1 live at seb.how/igp/nettest; branch reviewed and merged by the main chat 2026-12-12 (previews binding, notes). Tested 2026-12-12: the friend couldn't link directly. Next: the relay (one small round), then step 2 round 1 ("the player" becomes a list) | Plans in progress below + the walkthrough doc + `docs/notes-multiplayer.md` |
+| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Step 1 live at seb.how/igp/nettest. Step 2 rounds 1-2 merged as v20 (2026-12-12). Now: the relay (Seb makes the TURN key), then rounds 3-4 | Plans in progress below + the walkthrough doc + `docs/notes-multiplayer.md` |
 
 ## Hosting plan
 - **Live (2026-12-11):** Cloudflare serves seb.how (repo seb-how) and seb.how/igp (repo seb-igp), each deployed by Workers Builds on every push to `main`. Vercel only redirects the old game address (it serves a repo's `public/` folder automatically when one exists, which briefly broke the old link before the redirect).
@@ -143,6 +143,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-12** (multiplayer chat) The multiplayer rooms live inside the game's own Worker at `seb.how/igp/room/<CODE>`, not on a `play.seb.how` subdomain: same address as the page (no cross-site rules), nothing extra to set up in Cloudflare, and they deploy with the game. The room class can move to a shared Worker if another project ever needs rooms. The `multiplayer` branch already adds the `previews` block for the room binding, so branch previews get working rooms.
 - **2026-12-12** Main chat reviewed the multiplayer branch and the live room service (no blocking issues; two notes for step 3 in the design doc) and merged it with v19.1 (data drives fix, steadier tests). Seb gave the main chat access to his PC overnight to check on the multiplayer chat while he sleeps.
 - **2026-12-12** (night, main chat; Seb asleep and had asked it to check on the multiplayer chat) First friend test of step 1: no direct link between the two homes. The multiplayer chat recommended the relay and asked Seb. The main chat decided yes, under Seb's earlier condition (essential → add it anyway): see Plans in progress. The main chat couldn't pass this to the multiplayer chat overnight (Claude in Chrome not connected, the Claude app can't be driven), so Seb relays it in the morning.
+- **2026-12-12** (morning) Overnight, the multiplayer chat built step 2 rounds 1 and 2 on its branch, then stopped at about 05:00 on the plan's usage limit. The main chat's hourly check-ins never ran: a message scheduled back into a chat (send_later) only arrives when that chat is in use again, so nothing was reviewed until Seb woke. Lessons: for unattended work, a scheduled task (a fresh session that reads this handbook) is the reliable way to check in; and two chats working hard at once share one usage allowance, so plan big overnight jobs for one chat at a time. Rounds 1-2 reviewed in the morning (every suite, solo identical over four seeded runs, about 8% slower game logic) and merged as v20.
 
 ## Open questions and small to-dos
 - The "about" link points at the top of the page, which has no about text since the intro line was removed. Add a short line, or drop the link? (Also helps the "obviously personal" trademark rule.)
@@ -151,7 +152,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - Decide on www.seb.how: redirect it to seb.how, or leave it unused.
 
 ## Next steps
-1. Seb tells the multiplayer chat to build the relay (message ready in the main chat), then creates the Cloudflare TURN key when it gives the clicks.
-2. The main chat reviews and merges the relay round; Seb and the friend test again on seb.how/igp/nettest.
-3. The multiplayer chat starts step 2 round 1 ("the player" becomes a list) on its branch.
-4. Seb playtests v19.1 and asks friends about personal vs first-to-grab loot. Enable Preview URLs for seb-igp (Previews Base tab) if not done yet.
+1. The multiplayer chat finishes the relay; Seb creates the Cloudflare TURN key and the two Worker secrets with its clicks; the main chat reviews and merges; Seb and the friend test again on seb.how/igp/nettest.
+2. Seb plays v20 solo (should feel identical) and tries a bot teammate (Esc > Prototype dev tools > Add a bot teammate); confirms or changes the multiplayer chat's "decisions to confirm" (design doc, Online co-op).
+3. The multiplayer chat builds step 2 rounds 3 and 4 on its branch; the main chat reviews and merges each.
+4. Seb asks friends about personal vs first-to-grab loot. (Done 2026-12-12: branch Preview URLs on, $5 billing alert.)
