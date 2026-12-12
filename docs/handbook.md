@@ -52,7 +52,7 @@ Everything is owned by Seb's own accounts, with two-factor login turned on, on a
 - **How it's wired (set up 2026-12-11):** the homepage repo is a Cloudflare Worker named `seb-how` that serves `public/` on the custom domain seb.how. Each project is its own Worker with a route for its path (the game: Worker `seb-igp`, route `seb.how/igp*`); a route beats the custom domain on its path. A project's files sit in folders that mirror its path (the game's are in `public/igp/`). Settings live in each repo's `wrangler.jsonc`; Cloudflare's Workers Builds deploys on every push to `main`.
 - **Adding a project:** new repo `seb-<name>` with its files under `public/<name>/`, a `wrangler.jsonc` with route `seb.how/<name>*`, connect it in Cloudflare; then add a row and a preview entry to the homepage's `index.html`.
 - **Next:** Cloudflare hosts everything under seb.how. Each project is its own Cloudflare Worker deployed from its repo; path rules send seb.how/<name>* to that project and everything else to the homepage. Requests to static files are free and unlimited there. HTTPS comes free from Cloudflare (.how doesn't force it like .dev, so we turn on "Always use HTTPS").
-- **Multiplayer services:** Cloudflare Durable Objects for rooms (one object per game room; ~$5/month plan when needed), Cloudflare TURN for the relay (first 1,000 GB a month free, then $0.05/GB).
+- **Multiplayer services:** Cloudflare Durable Objects for rooms (one object per game room; the Workers Free plan includes 100,000 requests a day, the $5/month plan when needed). Cloudflare TURN for a relay is left out for now (Seb, 2026-12-12); if added: first 1,000 GB a month free, then $0.05/GB.
 - **Protection from day one:** spending limits and alerts on every paid service; short-lived relay passwords per game; rate limits on creating rooms.
 
 ## Plans in progress
@@ -60,8 +60,9 @@ Everything is owned by Seb's own accounts, with two-factor login turned on, on a
 - Real online co-op, 2–4 players, peer to peer: one player's browser hosts and runs the game, the others send inputs and get the world back.
 - Built for up to 4 from the start, tested mostly with 2.
 - Steps: (1) investigation + throwaway prototype + design decisions; (2) rework the game for several players, single-player kept working; (3) online play: sync, invite links, reconnects, non-pausing menus, scaling.
-- Open design questions: shared or separate loot and gold, reviving, the hideout with several players, difficulty scaling by player count.
-- **Walkthrough (2026-12-12):** https://claude.ai/artifact/8tw8Do6mS1dGbrJcrqgr7Q — who does what, how players find each other, network traffic and smoothing, game changes, costs and risks, and a table of design decisions with recommendations (personal loot and gold, downed-and-revive, join at start or Hideout, friendly fire off, Risk of Rain 2 player scaling). Waiting for Seb's choices; first question left as a comment: personal or shared loot.
+- **Decided (Seb, 2026-12-12):** loot personal for now (Seb is asking friends; drops carry an owner tag so first-to-grab stays a small switch); gold and gems: everyone gets the same amount, spends their own (as in Risk of Rain 2); ammo personal; mission rewards follow those rules, but the data drives give the whole group one shared synergy recipe so they team up to build it; downed and revive; join at the start or at the Hideout; shops personal; friendly fire off; Risk of Rain 2 player scaling. Agreed with the game-changes table as written.
+- **No relay for now (Seb, 2026-12-12):** players who can't connect directly try another network. Rooms (signaling) and Cloudflare's free STUN are still needed. Step 1 will show whether any of Seb's friends need the relay; adding it later is small.
+- **Walkthrough (2026-12-12):** https://claude.ai/artifact/8tw8Do6mS1dGbrJcrqgr7Q — who does what, how players find each other, network traffic and smoothing, game changes, costs and risks, and a table of design decisions with recommendations (personal loot and gold, downed-and-revive, join at start or Hideout, friendly fire off, Risk of Rain 2 player scaling). Seb's choices are in its decisions table.
 
 ### If it ever makes money (direction agreed 2026-12-11; not a goal, see About Seb)
 - Free web version on seb.how to build an audience; ads or a game portal for reach later.
@@ -108,6 +109,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-12** Game rounds ship straight to seb.how/igp: build, test, push. No more claude.ai game artifact (Seb: "lets not waste time in the artifact"). The design doc's artifact link stays only as the v18 snapshot.
 - **2026-12-12** IGP v19 shipped (uplink easier, supply drop fairer, vault as three lock puzzles in a non-pausing panel). Seb's uplink note asked for draining at half the charging speed, but it already drained slower than that, so the literal change would have made it harder; we halved the existing drain instead and flagged it to Seb.
 - **2026-12-12** Multiplayer walkthrough written as a Claude doc (link under Plans in progress), so Seb can comment and choose inline.
+- **2026-12-12** Multiplayer design decisions made by Seb (see Plans in progress), and no relay for now: Seb would rather friends who can't connect directly try another network. Claude's view: fine for testing with friends; roughly one connection in five needs a relay on the wider internet, so revisit before sharing widely.
 
 ## Open questions and small to-dos
 - The "about" link points at the top of the page, which has no about text since the intro line was removed. Add a short line, or drop the link? (Also helps the "obviously personal" trademark rule.)
@@ -117,5 +119,5 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 
 ## Next steps
 1. Focus on the game (Seb, 2026-12-11); seb.how polish waits.
-2. Seb playtests v19 on seb.how/igp and picks the multiplayer design decisions (in the walkthrough doc).
+2. Seb playtests v19 on seb.how/igp and asks friends about personal vs first-to-grab loot.
 3. Multiplayer step 1 (connection test page), unless Seb brings new playtest notes first.
