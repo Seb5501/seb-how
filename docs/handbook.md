@@ -78,7 +78,7 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 **Workstreams**
 | Workstream | Chat | Branch | Status | Brief |
 |---|---|---|---|---|
-| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Step 1 live (seb.how/igp/nettest, relay live). Step 2 complete: rounds 1-2 merged as v20, rounds 3-4 as v21 (2026-12-12). Next: step 3 (online play), waiting for Seb's go and the friend test | Plans in progress below + the walkthrough doc + `docs/notes-multiplayer.md` |
+| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Step 1 live (seb.how/igp/nettest, relay live). Step 2 complete (v20, v21). Step 3 (online play) started 2026-12-12 15:30 | Design doc "Step 3 brief" + the walkthrough doc + `docs/notes-multiplayer.md` |
 
 ## Hosting plan
 - **Live (2026-12-11):** Cloudflare serves seb.how (repo seb-how) and seb.how/igp (repo seb-igp), each deployed by Workers Builds on every push to `main`. Vercel only redirects the old game address (it serves a repo's `public/` folder automatically when one exists, which briefly broke the old link before the redirect).
@@ -151,6 +151,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-12** (morning) Overnight, the multiplayer chat built step 2 rounds 1 and 2 on its branch, then stopped at about 05:00 on the plan's usage limit. The main chat's hourly check-ins never ran: a message scheduled back into a chat (send_later) only arrives when that chat is in use again, so nothing was reviewed until Seb woke. Lessons: for unattended work, a scheduled task (a fresh session that reads this handbook) is the reliable way to check in; and two chats working hard at once share one usage allowance, so plan big overnight jobs for one chat at a time. Rounds 1-2 reviewed in the morning (every suite, solo identical over four seeded runs, about 8% slower game logic) and merged as v20.
 - **2026-12-12** Seb asked for an hourly check of the multiplayer chat for the rest of today: a scheduled task tied to Seb's computer (runs about :03 past each hour, 12:03-23:03), which looks at the chat in Chrome and gives it its next task from the plan only if it's idle and the work doesn't need Seb. It never approves prompts, merges or touches Cloudflare; reviews and merges stay with the main chat. The relay round was reviewed and merged the same morning.
 - **2026-12-12** (afternoon) Step 2 complete: the main chat reviewed rounds 3 and 4 (every suite, solo identical over four seeded runs, frame time unchanged) and merged them as v21 while Seb was away. Step 3 (online play) waits for Seb's go.
+- **2026-12-12** (15:30, Seb from his phone) Step 3 (online play) goes ahead now. Seb's decisions: the shooter's screen decides player hits on enemies, the host everything else; the van waits until every player is ready; a friend joining in the Hideout starts with the group's lowest gold and gems. Still open: relay secrets on branch previews (needs Seb's PC). Details in the design doc's step 3 brief.
 
 ## Open questions and small to-dos
 - The "about" link points at the top of the page, which has no about text since the intro line was removed. Add a short line, or drop the link? (Also helps the "obviously personal" trademark rule.)
@@ -161,5 +162,5 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 ## Next steps
 1. Seb tests seb.how/igp/nettest with the friend again (relay live and checked 2026-12-12 12:05).
 2. Seb plays v21 solo (should feel identical) and with bot teammates (Esc > Prototype dev tools > Add a bot teammate, in the first 20 s of a run or in the Hideout); confirms or changes the decisions to confirm (design doc, Online co-op).
-3. Seb reads the step 3 brief (design doc, Online co-op: "Step 3 brief", drafted 2026-12-12), makes its four decisions and says go (or not).
+3. Step 3 runs in the multiplayer chat (started 2026-12-12 15:30); the main chat reviews and merges each round. Open: add the relay secrets to the Previews Base so friends can test rounds before they go live (Seb, at his PC).
 4. Seb asks friends about personal vs first-to-grab loot (`LOOT.mode` switches it).
