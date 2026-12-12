@@ -161,5 +161,5 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 ## Next steps
 1. Seb tests seb.how/igp/nettest with the friend again (relay live and checked 2026-12-12 12:05).
 2. Seb plays v21 solo (should feel identical) and with bot teammates (Esc > Prototype dev tools > Add a bot teammate, in the first 20 s of a run or in the Hideout); confirms or changes the decisions to confirm (design doc, Online co-op).
-3. Seb says go (or not) for step 3, online play; the main chat writes its brief first.
+3. Seb reads the step 3 brief (design doc, Online co-op: "Step 3 brief", drafted 2026-12-12), makes its four decisions and says go (or not).
 4. Seb asks friends about personal vs first-to-grab loot (`LOOT.mode` switches it).
