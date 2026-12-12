@@ -70,6 +70,11 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 - Workstreams keep their working notes in their branch, in `docs/notes-<workstream>.md`; the main chat folds them into the design doc when it merges.
 - Every chat reads this handbook when it starts. A chat that's already running re-reads it when Seb asks.
 
+**Unattended work and Seb's computer (verified 2026-12-12; test a mechanism before promising it)**
+- **Scheduled task (works):** a one-time or repeating task that starts its own fresh session at the set time. Tested: set for 11:38, it fired at 11:38:15 and ran on its own. A run has no memory of any chat, so its prompt must say everything and point to this handbook. To use Seb's Chrome it must be tied to his computer (Seb approves that when it's created). It counts against the same usage limit and can't approve permission prompts.
+- **Reminder back into a chat (doesn't work unattended):** it's delivered at the set time but only acted on when someone next uses that chat (the overnight check-in, due 04:06, was acted on at 10:09).
+- **Computer use on Seb's PC (works, with limits):** Claude controls apps Seb grants (one approval per session) with its own pointer, in the background by default. Browsers are view-only to it (websites go through Claude in Chrome), terminals and code editors are click-only, and the Claude app itself can't be controlled at all. So messaging another Claude chat needs Claude in Chrome (connected, and signed in to claude.ai).
+
 **Workstreams**
 | Workstream | Chat | Branch | Status | Brief |
 |---|---|---|---|---|
