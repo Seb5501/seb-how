@@ -22,10 +22,10 @@ Project-specific details live in each project's own design doc (see Projects).
 | Address | What | Repo | Status |
 |---|---|---|---|
 | seb.how | Homepage: a dark numbered index of all projects with a preview panel | Seb5501/seb-how | Live since 2026-12-11 (needs some polish, later) |
-| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Live, v19 |
+| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Live, v19.1; co-op connection test at /igp/nettest |
 | seb.how/<name> | Each future project at its own short path | seb-<name> | |
 | seb.how/<name>/how (idea) | Optional "how I made it" page per project: what was tried, learned, broken | in the project's repo | Idea, fits the name |
-| (subdomain, e.g. play.seb.how) | Multiplayer services: rooms + relay | inside the game repo or seb-how | Planned |
+| seb.how/igp/room/<CODE> | Multiplayer rooms (signaling only), inside the game's Worker | Seb5501/seb-igp | Live since 2026-12-12 |
 
 Old addresses keep working through redirects: seb-igp.vercel.app → seb.how/igp (permanent, via `vercel.json`).
 The claude.ai artifact copy of the game is an old development preview, not the address to share; it's no longer updated each round unless Seb asks.
@@ -73,7 +73,7 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 **Workstreams**
 | Workstream | Chat | Branch | Status | Brief |
 |---|---|---|---|---|
-| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` (from step 2) | Step 1 live at seb.how/igp/nettest (pushed to `main` on 2026-12-12 before these rules; checked by the main chat: game file unchanged, deploy OK). Next: Seb and a friend test it | Plans in progress below + the walkthrough doc |
+| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Step 1 live at seb.how/igp/nettest; branch reviewed and merged by the main chat 2026-12-12 (previews binding, notes). Next: Seb and a friend test step 1; step 2 round 1 ("the player" becomes a list) on the branch | Plans in progress below + the walkthrough doc + `docs/notes-multiplayer.md` |
 
 ## Hosting plan
 - **Live (2026-12-11):** Cloudflare serves seb.how (repo seb-how) and seb.how/igp (repo seb-igp), each deployed by Workers Builds on every push to `main`. Vercel only redirects the old game address (it serves a repo's `public/` folder automatically when one exists, which briefly broke the old link before the redirect).
@@ -139,6 +139,8 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-12** Multiplayer walkthrough written as a Claude doc (link under Plans in progress), so Seb can comment and choose inline.
 - **2026-12-12** Multiplayer design decisions made by Seb (see Plans in progress), and no relay for now: Seb would rather friends who can't connect directly try another network. Claude's view: fine for testing with friends; roughly one connection in five needs a relay on the wider internet, so revisit before sharing widely.
 - **2026-12-12** This chat is the main chat and coordinator; multiplayer runs in its own chat. Work across chats follows "How we work across chats": big or shared-system work gets its own chat and branch, designed here first; only `main` deploys and only the main chat merges into it; one writer per shared doc.
+- **2026-12-12** (multiplayer chat) The multiplayer rooms live inside the game's own Worker at `seb.how/igp/room/<CODE>`, not on a `play.seb.how` subdomain: same address as the page (no cross-site rules), nothing extra to set up in Cloudflare, and they deploy with the game. The room class can move to a shared Worker if another project ever needs rooms. The `multiplayer` branch already adds the `previews` block for the room binding, so branch previews get working rooms.
+- **2026-12-12** Main chat reviewed the multiplayer branch and the live room service (no blocking issues; two notes for step 3 in the design doc) and merged it with v19.1 (data drives fix, steadier tests). Seb gave the main chat access to his PC overnight to check on the multiplayer chat while he sleeps.
 
 ## Open questions and small to-dos
 - The "about" link points at the top of the page, which has no about text since the intro line was removed. Add a short line, or drop the link? (Also helps the "obviously personal" trademark rule.)
