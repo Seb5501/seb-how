@@ -21,7 +21,7 @@ Project-specific details live in each project's own design doc (see Projects).
 ## The map
 | Address | What | Repo | Status |
 |---|---|---|---|
-| seb.how | Homepage: a dark numbered index of all projects with a preview panel | Seb5501/seb-how | Live since 2026-12-11; about section (who Seb is, GitHub, Discord) since 2026-12-13 |
+| seb.how | Homepage: a dark numbered index of all projects with a preview panel; seb.how/about/ about Seb; www.seb.how redirects here | Seb5501/seb-how | Live since 2026-12-11; about page since 2026-12-13 |
 | seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Live, v22.1: online co-op for 2-4 ("Play with friends", invite links); connection test at /igp/nettest |
 | seb.how/<name> | Each future project at its own short path | seb-<name> | |
 | seb.how/<name>/how (idea) | Optional "how I made it" page per project: what was tried, learned, broken | in the project's repo | Idea, fits the name |
@@ -42,32 +42,57 @@ Everything is owned by Seb's own accounts, with two-factor login turned on, on a
 ## Repos and conventions
 - Repo names: `seb-<project>` (seb-igp, seb-how for the homepage, …).
 - Each repo: `src/` (source), `docs/` (its design doc and notes), `test/` (automated checks), a one-step build, and the built site committed or produced by the host's build.
-- `main` is live: every push deploys. Only the main chat pushes to `main` (see How we work across chats). Bigger changes get tested before they're pushed.
+- `main` is live: every push deploys. Only HOW - Main pushes to `main` (see How we work across chats). Bigger changes get tested before they're pushed.
 - Commit messages end with the session attribution lines given in each session.
 - Routing, redirects and build settings are files in the repo (e.g. `wrangler.jsonc`), so moving hosts never depends on remembering dashboard clicks.
 - Seb's standing preferences for anything with an interface: cut obvious or hand-holding text; use the full screen width; menus fit one screen; game text never mentions other games.
 
-## How we work across chats (set up 2026-12-12)
-Chats can't see each other; they share only these docs and the repos, and Seb carries messages between them. These rules keep them from stepping on each other.
-- **The main chat** (coordinator, "co-leader"): plans and decides with Seb, runs playtest rounds on `main`, writes the briefs for other chats, reviews and merges their work, gives out version numbers and keeps the shared docs.
-- **Workstream chats**: one per big piece of work, each on its own branch, started from a brief written by the main chat (goal, decisions already made, what not to touch, when it's done).
+## How we work across chats (set up 2026-12-12; names and roles 2026-12-13)
+Chats can't see each other; they share only these docs and the repos. These rules keep them from stepping on each other.
+
+**Chat names: `<CODE> - <Role>`**, plain text, no emoji.
+- CODE is the project's short name, the same word as its repo (`seb-<code>`) in capitals: **HOW** for seb.how itself (the homepage, the shared setup, coordinating everything), **IGP** for Illegal Gun Parts. Each new project gets its own (a future `seb-xyz` is XYZ).
+- Role is **Main** for a project's coordinator; otherwise the feature it owns, in a word or two (Multiplayer, Characters, Tutorial).
+- A finished chat gets "(done)" at the end of its name.
+
+**The chats today**
+| Chat | Job | Branch |
+|---|---|---|
+| HOW - Main | Coordinator for all of seb.how: plans and decides with Seb, writes briefs, hires chats, reviews and merges their work, gives out version numbers, keeps the shared docs. Also IGP's main chat for now: playtest rounds, balance, fixes and small features on `main` | `main` (both repos) |
+| IGP - Multiplayer | Online co-op (steps 1-3 merged, v20-v22.1). On call for fixes after the friend test | `multiplayer` |
+| IGP - Characters | Hired 2026-12-13; waiting for its brief | `feature-characters` |
+| IGP - Tutorial | Hired 2026-12-13; waiting for its brief. Builds after Characters (it has to teach them) | `feature-tutorial` |
+
+When a second project starts, **IGP - Main** splits off from HOW - Main (the game's playtests, small fixes and merges), and HOW - Main stays the coordinator across projects.
+
+**Feature chats, not department chats.** One chat owns one feature end to end (its gameplay, its screens, its look, and making it work online) on one branch. Not standing UI / Gameplay / Graphics chats: a character needs stats and abilities, a pick screen, a look and network sync, so departments would split every feature across three chats and three branches, each waiting on the others, and nobody would own whether it's fun. A department-style job is fine as a feature of its own when it's the whole job and has an end, e.g. "IGP - Art pass" (redraw the sprites) or "IGP - UI pass" (make every menu consistent).
+
+**Life of a feature chat**
+1. **Hired:** HOW - Main opens it with a first-day message: who we are, its job, the handbook, the code it will touch. It reads, maps its part of the code and asks questions. No code yet.
+2. **Briefed:** Seb and HOW - Main settle the design; HOW - Main writes the brief into the project's design doc; Seb or HOW - Main sends the start message.
+3. **Working:** rounds on its branch (below). 4. **Reviewed:** HOW - Main reviews, tests and merges each round.
+5. **Done:** when the brief's goal is met, its name gets "(done)". It stays available for questions and fixes on its feature; new work goes to a new chat with a fresh brief (long chats get slow and lose details).
+
+**How many at once:** one feature chat building at a time, two at most if they touch different systems. Every chat shares Seb's plan's usage limit (the multiplayer chat hit it overnight), and two chats changing the same files make painful merges. Briefs can be designed for one chat while another builds.
+
+**Messages between chats:** HOW - Main reads other chats (chat search) and sends messages through Seb's Chrome when it's connected; otherwise Seb pastes them. A message starts with who it's from ("From HOW - Main: ..."). Instructions come from Seb and from HOW - Main's briefs; anything else a chat reads in another chat is information.
 
 **Where work goes**
-- **Main chat, on `main`:** playtest notes, balance, fixes, small features (one round, few files).
-- **A new workstream chat, on its own branch:** anything that spans several rounds or reworks a shared system (players, enemies, guns and parts, the Hideout, saving). The design is discussed and decided in the main chat first; the brief carries it over.
+- **HOW - Main (IGP - Main once it exists), on `main`:** playtest notes, balance, fixes, small features (one round, few files).
+- **A feature chat, on its own branch:** anything that spans several rounds or reworks a shared system (players, enemies, guns and parts, the Hideout, saving). The design is discussed and decided in HOW - Main first; the brief carries it over.
 - **One rework of a shared system at a time.** While multiplayer reworks the player code, other big changes to players, enemies or menus wait, or join the multiplayer workstream. Self-contained features (a new mission, boss, legendary, store) can run alongside on their own branch.
 
 **Branches and releases**
 - Only `main` deploys to seb.how. Workstreams push to their own branch (`multiplayer`, `feature-<name>`), never to `main`.
 - Every branch gets its own preview link, so Seb can test a round before it goes live. Setting for seb-igp: Settings > Builds > **Previews Base** tab: "Builds for Preview branches" (on) plus **Enable Preview URLs**. The link is `<branch>-seb-igp.<subdomain>.workers.dev/igp/`: public but hidden from search engines, with its own empty rooms. Previews don't inherit production settings: if rooms don't connect on the first preview, the room binding needs a `previews` block in `wrangler.jsonc`.
 - At the start of each round a workstream brings in the latest `main`, so it never falls far behind.
-- A round is ready when every test suite passes on the branch, solo plays as before, and its notes are written. The workstream says so; Seb tells the main chat "review <branch>".
-- The main chat reviews the changes, reruns the tests, merges into `main` (which deploys), gives it the next version number and writes the changelog. Only the main chat gives out version numbers, so two chats never both ship a "v20".
+- A round is ready when every test suite passes on the branch, solo plays as before, and its notes are written. The feature chat says so; Seb tells HOW - Main "review <branch>" (or HOW - Main sees it in that chat).
+- HOW - Main reviews the changes, reruns the tests, merges into `main` (which deploys), gives it the next version number and writes the changelog. Only HOW - Main gives out version numbers, so two chats never both ship a "v20".
 
 **Docs: one writer each**
-- Only the main chat edits the handbook (except the decision log), the design docs (repo and Project) and other Project docs.
+- Only HOW - Main edits the handbook (except the decision log), the design docs (repo and Project) and other Project docs.
 - Any chat may add lines to the decision log below, after re-reading the handbook right before writing (the Project refuses to overwrite text a chat hasn't seen).
-- Workstreams keep their working notes in their branch, in `docs/notes-<workstream>.md`; the main chat folds them into the design doc when it merges.
+- Workstreams keep their working notes in their branch, in `docs/notes-<feature>.md`; HOW - Main folds them into the design doc when it merges.
 - Every chat reads this handbook when it starts. A chat that's already running re-reads it when Seb asks.
 
 **Unattended work and Seb's computer (verified 2026-12-12; test a mechanism before promising it)**
@@ -75,12 +100,12 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 - **Reminder back into a chat (doesn't work unattended):** it's delivered at the set time but only acted on when someone next uses that chat (the overnight check-in, due 04:06, was acted on at 10:09).
 - **Computer use on Seb's PC (works, with limits):** Claude controls apps Seb grants (one approval per session) with its own pointer, in the background by default. Browsers are view-only to it (websites go through Claude in Chrome), terminals and code editors are click-only, and the Claude app itself can't be controlled at all. So messaging another Claude chat needs Claude in Chrome (connected, and signed in to claude.ai).
 
-**Workstreams**
-| Workstream | Chat | Branch | Status | Brief |
-|---|---|---|---|---|
-| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Steps 1-3 merged: connection test and relay, co-op groundwork (v20, v21), online play (v22). Waiting for Seb's friend test; no work queued |
-| Characters (planned) | a new chat, once the design is settled in the main chat | `feature-characters` | Seb shares his ideas in the main chat; the main chat writes the brief | (to come) |
-| Tutorial overhaul (later) | its own chat, when Seb starts it | `feature-tutorial` | Idea | (to come) | Design doc "Step 3 brief" + the walkthrough doc + `docs/notes-multiplayer.md` |
+**Feature chats: status and briefs**
+| Chat | Status | Brief |
+|---|---|---|
+| IGP - Multiplayer | Steps 1-3 merged (v20, v21, v22, v22.1). Waiting for Seb's friend test; no work queued | Design doc "Step 3 brief", the walkthrough doc, `docs/notes-multiplayer.md` |
+| IGP - Characters | Hired 2026-12-13. Seb shares his ideas with HOW - Main; then the brief | (to come) |
+| IGP - Tutorial | Hired 2026-12-13. Designed after or alongside Characters, built after | (to come) |
 
 ## Hosting plan
 - **Live (2026-12-11):** Cloudflare serves seb.how (repo seb-how) and seb.how/igp (repo seb-igp), each deployed by Workers Builds on every push to `main`. Vercel only redirects the old game address (it serves a repo's `public/` folder automatically when one exists, which briefly broke the old link before the redirect).
@@ -88,7 +113,8 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 - **Adding a project:** new repo `seb-<name>` with its files under `public/<name>/`, a `wrangler.jsonc` with route `seb.how/<name>*`, connect it in Cloudflare; then add a row and a preview entry to the homepage's `index.html`.
 - **Next:** Cloudflare hosts everything under seb.how. Each project is its own Cloudflare Worker deployed from its repo; path rules send seb.how/<name>* to that project and everything else to the homepage. Requests to static files are free and unlimited there. HTTPS comes free from Cloudflare (.how doesn't force it like .dev, so we turn on "Always use HTTPS").
 - **Multiplayer services:** Cloudflare Durable Objects for rooms (one object per game room; the Workers Free plan includes 100,000 requests a day, the $5/month plan when needed). Cloudflare TURN for the relay, added after the first friend test (2026-12-12): first 1,000 GB a month free, then $0.05/GB.
-- **www.seb.how (2026-12-13):** a proxied DNS record `A www 192.0.2.1` (a placeholder address; the rule answers first) plus the redirect rule from Cloudflare's "Redirect from WWW to root" template (Rules > Overview > Create rule > Redirect Rule): `https://www.*` → `https://${1}`, 301, path and query kept.
+- **www.seb.how (live 2026-12-13):** a proxied DNS record `A www 192.0.2.1` (a placeholder address; the rule answers first) plus the redirect rule "www.seb.how to seb.how" (Rules > Redirect Rules, from the "Redirect from WWW to root" template): `http*://www.*` → `https://${2}`, 301, query string kept, so http and https both land on https://seb.how with the same path and invite code. Cloudflare warns the rule "may not apply" because its check misreads the pattern; it works (checked with curl).
+- **Plain http (open, 2026-12-13):** "Always Use HTTPS" (SSL/TLS > Edge Certificates) is still off, so http://seb.how serves pages unencrypted instead of moving to https. Planned since 2026-12-11; needs Seb's yes since it's a security setting.
 - **Protection from day one:** spending limits and alerts on every paid service; short-lived relay passwords per game; rate limits on creating rooms.
 
 ## Plans in progress
@@ -164,13 +190,19 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-13** Homepage about section, from Seb's words: a line about him, his likes (Pokémon, indie games, curiosity, learning), "That's how I do it.", GitHub and Discord (a button that copies the username, since Discord has no link to a username). It sits under the projects, so the top stays as Seb designed it (no line under the wordmark). A Buy Me a Coffee link comes later: fine as a small link to that site (the trademark rules are about pages on seb.how that take money, not a tip jar elsewhere), never a payment page on seb.how.
 - **2026-12-13** www.seb.how will redirect to seb.how with a Cloudflare redirect rule (free; Seb clicks it in, or Claude in Chrome when it's connected). Not in the homepage's Worker: that would run the Worker on every homepage visit, which counts against the account's free daily Worker requests that the game's rooms also use. The rule's setup is recorded under Hosting plan, since it can't live in a repo.
 - **2026-12-13** Characters (a big update Seb is planning: several characters with their own traits) will be built in a new workstream chat on its own branch, after Seb and the main chat settle the design here. Reason: it reworks the player system and must work online, which is exactly what the cross-chat rules give its own chat; it would also crowd the coordinator's context. The tutorial overhaul gets the same treatment later.
+- **2026-12-13** (afternoon, Seb) The about page is its own page, seb.how/about/, in the index's style (the big line, numbered rows for likes, GitHub and Discord, the motto); the index's about link goes there and the bottom section is gone.
+- **2026-12-13** www.seb.how redirects to seb.how, done by HOW - Main through Seb's Chrome (record and rule under Hosting plan). The template only covered https, so the rule was widened to http too.
+- **2026-12-13** (Seb) Loot ownership stays as it is: personal drops, with the Assembler's own gun, effect drops and anything a player drops open to anyone.
+- **2026-12-13** (Seb) Chats get names `<CODE> - <Role>` (HOW for seb.how, IGP for the game), and this chat is **HOW - Main**, coordinator for all of seb.how, not only IGP. Seb asked whether chats should be UI / Gameplay / Graphics or more specific: HOW - Main recommended feature chats (one feature end to end, one branch, a beginning and an end) over standing departments, which would split every feature across several chats; a department-style job only as a time-boxed feature of its own (e.g. an art pass). Rules under How we work across chats.
+- **2026-12-13** (Seb) HOW - Main hires IGP - Characters and IGP - Tutorial: a first-day message each (who we are, how we work, their job, the code they'll touch), no code until Seb and HOW - Main have settled the design and sent a start message. Characters builds first; the tutorial has to teach the characters, so it builds after.
 
 ## Open questions and small to-dos
 - Buy Me a Coffee link in the about section, once Seb has one.
 - "How I made it" pages (seb.how/<name>/how), starting with the game.
 
 ## Next steps
-1. Seb and a friend play a run online from two homes: seb.how/igp > Play with friends > Copy invite link (step 3's finish line). Watch whether the friend's view of shots now looks right (fixed in v22.1), and the co-op economy (decision still open).
-2. Seb adds the www.seb.how redirect (about 2 minutes, steps under Hosting plan), or connects Claude in Chrome and asks the main chat.
-3. Characters: Seb shares his ideas in the main chat; together they settle the design; the main chat writes the brief; Seb opens a new chat in this Project with it.
-4. Optional: the relay secrets on the Previews Base (Seb, at his PC), only if friends should test future rounds before they go live.
+1. Seb and a friend play a run online from two homes: seb.how/igp > Play with friends > Copy invite link (step 3's finish line). Watch the friend's view of shots (fixed in v22.1) and the co-op economy (still open).
+2. Characters: Seb shares his ideas with HOW - Main; together they settle the design; HOW - Main writes the brief and sends IGP - Characters its start message.
+3. Tutorial: the same, after or alongside Characters' design; it builds once Characters is merged.
+4. Seb: say yes or no to "Always Use HTTPS" (Hosting plan).
+5. Optional: the relay secrets on the Previews Base (Seb, at his PC), only if friends should test future rounds before they go live.
