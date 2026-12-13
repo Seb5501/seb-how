@@ -68,6 +68,19 @@ a.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .btn.play{background:var(--accent);color:#121212;font-weight:700;padding:0 20px}
 .btn.play:hover{filter:brightness(1.08)}
 footer{margin-top:auto;padding:120px 0 40px}
+.about{display:flex;flex-wrap:wrap;gap:16px 40px;padding:120px 0 0;scroll-margin-top:24px}
+.about .label{flex:0 0 160px;padding-top:9px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.about-body{flex:1 1 480px;max-width:760px}
+.hi{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.likes{margin:18px 0 0;font-size:14px;color:var(--muted)}
+.likes span{white-space:nowrap}
+.motto{margin:32px 0 0;font-size:clamp(32px,4.4vw,48px);line-height:1;font-weight:700;letter-spacing:-.03em}
+.motto .how{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 0;font-size:14px}
+.links a,.links button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #3A3E46;border-radius:10px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.links a:hover,.links button:hover{border-color:var(--muted)}
+.links a:focus-visible,.links button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.links .k{margin-right:10px;color:var(--dim)}
 footer div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
 @media (max-width:640px){
   .wrap{padding:24px 20px 0}
@@ -77,6 +90,7 @@ footer div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;pa
   .status{width:auto}
   .no{width:40px}
   footer{padding-top:72px}
+  .about{padding-top:72px}
 }
 @media (prefers-reduced-motion:reduce){a.row{transition:none}}
 </style>
@@ -88,7 +102,7 @@ footer div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;pa
 <nav><a href="#about">about</a><a href="https://github.com/Seb5501">github</a></nav>
 </header>
 
-<section id="about" class="hero">
+<section class="hero">
 <h1>seb<span class="dot">.</span>how</h1>
 </section>
 
@@ -103,9 +117,9 @@ footer div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;pa
 </div>
 
 <aside class="preview" aria-live="polite">
-<span class="meta mono" id="pv-meta">001 · v18 · keyboard + mouse</span>
+<span class="meta mono" id="pv-meta">001 · v22 · keyboard + mouse · 1–4 players</span>
 <a class="shot" id="pv-shot" href="/igp/"><img id="pv-img" src="/img/igp.webp" width="800" height="500" alt="Illegal Gun Parts: a top-down fight with scavs, the player aiming a rifle"></a>
-<p class="desc" id="pv-desc">Top-down shooter. Build every gun from scavenged parts.</p>
+<p class="desc" id="pv-desc">Top-down shooter. Build every gun from scavenged parts, alone or with friends.</p>
 <div class="actions">
 <a class="btn how" id="pv-how" aria-disabled="true" title="Coming soon">How</a>
 <a class="btn play" id="pv-play" href="/igp/">Play</a>
@@ -113,13 +127,23 @@ footer div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;pa
 </aside>
 </main>
 
+<section id="about" class="about">
+<span class="label mono">About</span>
+<div class="about-body">
+<p class="hi">Hi, I'm Seb. I build small games and experiments to learn how things work, then share them with friends.</p>
+<p class="likes mono"><span>pokémon</span> · <span>indie games</span> · <span>curiosity</span> · <span>learning</span></p>
+<p class="motto">That's <span class="how">how</span> I do it.</p>
+<p class="links mono"><a href="https://github.com/Seb5501"><span class="k">github</span>Seb5501</a><button type="button" id="discord" aria-label="Copy my Discord username, sepastian"><span class="k">discord</span><span id="discord-v">@sepastian</span></button></p>
+</div>
+</section>
+
 <footer class="mono"><div><span>made by seb</span><span>1 live · 0 in progress</span></div></footer>
 </div>
 <script>
 // Each project's preview. Add an entry here and a row in the list above; "how" stays dimmed until that page exists.
 const P = {
-  igp: { meta: '001 · v18 · keyboard + mouse', img: '/img/igp.webp', alt: 'Illegal Gun Parts: a top-down fight with scavs, the player aiming a rifle',
-         desc: 'Top-down shooter. Build every gun from scavenged parts.', play: '/igp/', how: null },
+  igp: { meta: '001 · v22 · keyboard + mouse · 1–4 players', img: '/img/igp.webp', alt: 'Illegal Gun Parts: a top-down fight with scavs, the player aiming a rifle',
+         desc: 'Top-down shooter. Build every gun from scavenged parts, alone or with friends.', play: '/igp/', how: null },
 };
 const $ = id => document.getElementById(id);
 function show(key, row) {
@@ -131,6 +155,12 @@ function show(key, row) {
   if (p.how) { how.href = p.how; how.removeAttribute('aria-disabled'); how.removeAttribute('title'); }
   else { how.removeAttribute('href'); how.setAttribute('aria-disabled', 'true'); how.title = 'Coming soon'; }
 }
+// Discord has no link to a username, so the button copies it
+$('discord').addEventListener('click', async () => {
+  const v = $('discord-v');
+  try { await navigator.clipboard.writeText('sepastian'); v.textContent = 'copied'; } catch (e) { v.textContent = 'sepastian'; }
+  setTimeout(() => { v.textContent = '@sepastian'; }, 1500);
+});
 document.querySelectorAll('a.row[data-p]').forEach(r => { r.addEventListener('mouseenter', () => show(r.dataset.p, r)); r.addEventListener('focus', () => show(r.dataset.p, r)); });
 </script>
 </body>
