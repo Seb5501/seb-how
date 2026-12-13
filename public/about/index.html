@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · seb.how</title>
+<meta name="description" content="Seb builds small games and experiments to learn how things work, then shares them with friends.">
+<meta name="theme-color" content="#0E0F12">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://seb.how/about/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://seb.how/about/">
+<meta property="og:site_name" content="seb.how">
+<meta property="og:title" content="About · seb.how">
+<meta property="og:description" content="Seb builds small games and experiments to learn how things work, then shares them with friends.">
+<meta property="og:image" content="https://seb.how/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="seb.how, an index of Seb's projects">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"Space Grotesk";src:url(/fonts/space-grotesk.woff) format("woff");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(/fonts/jetbrains-mono.woff) format("woff");font-weight:100 800;font-display:swap}
+:root{--bg:#0E0F12;--ink:#EDEEF0;--muted:#A3A7B0;--dim:#8B909A;--line:#2A2D34;--accent:#F3C544;--ok:#7FD69B}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 32px 0;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:var(--muted)}
+.top nav{display:flex;gap:24px}
+.top a:hover{color:var(--accent)}
+.top .here{color:var(--ink)}
+.hero{padding:88px 0 56px}
+h1{margin:0;font-weight:700;font-size:clamp(56px,10vw,112px);line-height:.92;letter-spacing:-.05em}
+h1 .dot{color:var(--accent)}
+.lead{margin:28px 0 0;max-width:760px;font-size:clamp(20px,2.4vw,28px);line-height:1.35;font-weight:500;letter-spacing:-.01em;color:#C9CCD2}
+.facts{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.fact{display:flex;gap:16px;align-items:center;min-height:76px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fact .no{width:56px;flex:none;font-size:14px;color:var(--accent)}
+.fact .k{width:160px;flex:none;font-size:14px;color:var(--dim)}
+.fact .v{flex:1;min-width:0;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.fact .v.list{font-weight:500;font-size:20px;color:#C9CCD2}
+.fact .v.list span{white-space:nowrap}
+.fact .v.list i{font-style:normal;color:var(--dim);margin:0 4px}
+.fact a.v:hover,.fact button.v:hover{color:var(--accent)}
+.fact button.v{flex:none;padding:0;border:0;background:none;color:inherit;font-family:inherit;line-height:inherit;text-align:left;cursor:pointer}
+.fact a.v:focus-visible,.fact button.v:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.fact .note{font-size:13px;color:var(--dim)}
+.motto{margin:96px 0 0;font-size:clamp(40px,7vw,88px);line-height:.95;font-weight:700;letter-spacing:-.04em}
+.motto .how{color:var(--accent)}
+footer{margin-top:auto;padding:120px 0 40px}
+footer div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+@media (max-width:640px){
+  .wrap{padding:24px 20px 0}
+  .hero{padding:56px 0 40px}
+  .fact{flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+  .fact .no{width:32px}
+  .fact .k{width:auto}
+  .fact .v{flex-basis:100%;font-size:20px}
+  .fact .v.list{font-size:17px}
+  .fact button.v{flex-basis:100%}
+  .fact .note{flex-basis:100%}
+  .motto{margin-top:64px}
+  footer{padding-top:72px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top mono">
+<span><a href="/">seb.how</a> / about</span>
+<nav><a href="/">index</a><a class="here" href="/about/" aria-current="page">about</a><a href="https://github.com/Seb5501">github</a></nav>
+</header>
+
+<section class="hero">
+<h1>Hi, I'm Seb<span class="dot">.</span></h1>
+<p class="lead">I build small games and experiments to learn how things work, then share them with friends.</p>
+</section>
+
+<ol class="facts" aria-label="About Seb">
+<li class="fact"><span class="no mono">01</span><span class="k mono">likes</span><span class="v list"><span>pokémon</span> <i>·</i> <span>indie games</span> <i>·</i> <span>curiosity</span> <i>·</i> <span>learning</span></span></li>
+<li class="fact"><span class="no mono">02</span><span class="k mono">github</span><a class="v" href="https://github.com/Seb5501">Seb5501</a></li>
+<li class="fact"><span class="no mono">03</span><span class="k mono">discord</span><button type="button" class="v" id="discord" aria-label="Copy my Discord username, sepastian"><span id="discord-v">@sepastian</span></button><span class="note mono" id="discord-note">click to copy</span></li>
+</ol>
+
+<p class="motto">That's <span class="how">how</span> I do it.</p>
+
+<footer class="mono"><div><span>made by seb</span><a href="/">back to the index</a></div></footer>
+</div>
+<script>
+// Discord has no link to a username, so the row copies it
+const v = document.getElementById('discord-v'), note = document.getElementById('discord-note');
+document.getElementById('discord').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('sepastian'); note.textContent = 'copied'; } catch (e) { note.textContent = 'username: sepastian'; }
+  setTimeout(() => { note.textContent = 'click to copy'; }, 1800);
+});
+</script>
+</body>
+</html>
