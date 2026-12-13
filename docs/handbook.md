@@ -61,7 +61,7 @@ Chats can't see each other; they share only these docs and the repos. These rule
 | HOW - Main | Coordinator for all of seb.how: plans and decides with Seb, writes briefs, hires chats, reviews and merges their work, gives out version numbers, keeps the shared docs. Also IGP's main chat for now: playtest rounds, balance, fixes and small features on `main` | `main` (both repos) |
 | IGP - Multiplayer | Online co-op (steps 1-3 merged, v20-v22.1). On call for fixes after the friend test | `multiplayer` |
 | IGP - Characters | Hired 2026-12-13; waiting for its brief | `feature-characters` |
-| IGP - Tutorial | Hired 2026-12-13; waiting for its brief. Builds after Characters (it has to teach them) | `feature-tutorial` |
+| IGP - Tutorial | Not hired yet: its first-day message is drafted (held 2026-12-13 for the weekly usage limit). Builds after Characters (it has to teach them) | `feature-tutorial` |
 
 When a second project starts, **IGP - Main** splits off from HOW - Main (the game's playtests, small fixes and merges), and HOW - Main stays the coordinator across projects.
 
@@ -105,7 +105,7 @@ When a second project starts, **IGP - Main** splits off from HOW - Main (the gam
 |---|---|---|
 | IGP - Multiplayer | Steps 1-3 merged (v20, v21, v22, v22.1). Waiting for Seb's friend test; no work queued | Design doc "Step 3 brief", the walkthrough doc, `docs/notes-multiplayer.md` |
 | IGP - Characters | Hired 2026-12-13. Seb shares his ideas with HOW - Main; then the brief | (to come) |
-| IGP - Tutorial | Hired 2026-12-13. Designed after or alongside Characters, built after | (to come) |
+| IGP - Tutorial | Not hired yet (first-day message drafted, held for the usage limit). Designed after or alongside Characters, built after | (to come) |
 
 ## Hosting plan
 - **Live (2026-12-11):** Cloudflare serves seb.how (repo seb-how) and seb.how/igp (repo seb-igp), each deployed by Workers Builds on every push to `main`. Vercel only redirects the old game address (it serves a repo's `public/` folder automatically when one exists, which briefly broke the old link before the redirect).
@@ -195,6 +195,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-13** (Seb) Loot ownership stays as it is: personal drops, with the Assembler's own gun, effect drops and anything a player drops open to anyone.
 - **2026-12-13** (Seb) Chats get names `<CODE> - <Role>` (HOW for seb.how, IGP for the game), and this chat is **HOW - Main**, coordinator for all of seb.how, not only IGP. Seb asked whether chats should be UI / Gameplay / Graphics or more specific: HOW - Main recommended feature chats (one feature end to end, one branch, a beginning and an end) over standing departments, which would split every feature across several chats; a department-style job only as a time-boxed feature of its own (e.g. an art pass). Rules under How we work across chats.
 - **2026-12-13** (Seb) HOW - Main hires IGP - Characters and IGP - Tutorial: a first-day message each (who we are, how we work, their job, the code they'll touch), no code until Seb and HOW - Main have settled the design and sent a start message. Characters builds first; the tutorial has to teach the characters, so it builds after.
+- **2026-12-13** IGP - Characters hired (its first day: read, map the code, ask). IGP - Tutorial's message was typed but not sent: Seb's weekly usage went from 66% to 87% within minutes as Characters started and HOW - Main worked, so hiring a third busy chat could have stopped every chat for the rest of the week. Seb decides when to send it. Lesson: check the usage banner before starting a chat, and keep onboarding light.
 
 ## Open questions and small to-dos
 - Buy Me a Coffee link in the about section, once Seb has one.
