@@ -21,8 +21,8 @@ Project-specific details live in each project's own design doc (see Projects).
 ## The map
 | Address | What | Repo | Status |
 |---|---|---|---|
-| seb.how | Homepage: a dark numbered index of all projects with a preview panel | Seb5501/seb-how | Live since 2026-12-11 (needs some polish, later) |
-| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Live, v22: online co-op for 2-4 ("Play with friends", invite links); connection test at /igp/nettest |
+| seb.how | Homepage: a dark numbered index of all projects with a preview panel | Seb5501/seb-how | Live since 2026-12-11; about section (who Seb is, GitHub, Discord) since 2026-12-13 |
+| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Live, v22.1: online co-op for 2-4 ("Play with friends", invite links); connection test at /igp/nettest |
 | seb.how/<name> | Each future project at its own short path | seb-<name> | |
 | seb.how/<name>/how (idea) | Optional "how I made it" page per project: what was tried, learned, broken | in the project's repo | Idea, fits the name |
 | seb.how/igp/room/<CODE> | Multiplayer rooms (signaling only), inside the game's Worker | Seb5501/seb-igp | Live since 2026-12-12 |
@@ -78,7 +78,9 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 **Workstreams**
 | Workstream | Chat | Branch | Status | Brief |
 |---|---|---|---|---|
-| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Steps 1-3 merged: connection test and relay, co-op groundwork (v20, v21), online play (v22). Waiting for Seb's friend test; no work queued | Design doc "Step 3 brief" + the walkthrough doc + `docs/notes-multiplayer.md` |
+| Multiplayer | its own chat (started 2026-12-12) | `multiplayer` | Steps 1-3 merged: connection test and relay, co-op groundwork (v20, v21), online play (v22). Waiting for Seb's friend test; no work queued |
+| Characters (planned) | a new chat, once the design is settled in the main chat | `feature-characters` | Seb shares his ideas in the main chat; the main chat writes the brief | (to come) |
+| Tutorial overhaul (later) | its own chat, when Seb starts it | `feature-tutorial` | Idea | (to come) | Design doc "Step 3 brief" + the walkthrough doc + `docs/notes-multiplayer.md` |
 
 ## Hosting plan
 - **Live (2026-12-11):** Cloudflare serves seb.how (repo seb-how) and seb.how/igp (repo seb-igp), each deployed by Workers Builds on every push to `main`. Vercel only redirects the old game address (it serves a repo's `public/` folder automatically when one exists, which briefly broke the old link before the redirect).
@@ -86,6 +88,7 @@ Chats can't see each other; they share only these docs and the repos, and Seb ca
 - **Adding a project:** new repo `seb-<name>` with its files under `public/<name>/`, a `wrangler.jsonc` with route `seb.how/<name>*`, connect it in Cloudflare; then add a row and a preview entry to the homepage's `index.html`.
 - **Next:** Cloudflare hosts everything under seb.how. Each project is its own Cloudflare Worker deployed from its repo; path rules send seb.how/<name>* to that project and everything else to the homepage. Requests to static files are free and unlimited there. HTTPS comes free from Cloudflare (.how doesn't force it like .dev, so we turn on "Always use HTTPS").
 - **Multiplayer services:** Cloudflare Durable Objects for rooms (one object per game room; the Workers Free plan includes 100,000 requests a day, the $5/month plan when needed). Cloudflare TURN for the relay, added after the first friend test (2026-12-12): first 1,000 GB a month free, then $0.05/GB.
+- **www.seb.how (2026-12-13):** a proxied DNS record `A www 192.0.2.1` (a placeholder address; the rule answers first) plus the redirect rule from Cloudflare's "Redirect from WWW to root" template (Rules > Overview > Create rule > Redirect Rule): `https://www.*` → `https://${1}`, 301, path and query kept.
 - **Protection from day one:** spending limits and alerts on every paid service; short-lived relay passwords per game; rate limits on creating rooms.
 
 ## Plans in progress
@@ -155,14 +158,19 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-12** (afternoon, Seb away from his PC) The game's fonts are now self-hosted like the homepage's (IGP v21.1): opening the game no longer contacts Google. WOFF instead of WOFF2 because the workspace can't install the compressor; same look, about 95 KB in all. The multiplayer branch should merge `main` before its next round (two small file changes).
 - **2026-12-12** (evening) Step 3 (online play) reviewed and merged as IGP v22. Every game suite passes, solo identical over four seeded runs, frame time unchanged; the online tests ran in the main chat's workspace for the first time through a stand-in for the room server (`test/fake_room.py`, since that workspace has no wrangler), and a live two-page check on seb.how worked. Two fixes at the merge: the lobby's starter guns from the host now get the same check as every other item (a tampered host page could have put markup on a friend's screen), and a v19 test no longer depends on where lockers fall. Known and accepted for friends: each screen decides its own movement and hits, so a tampered page could cheat.
 - **2026-12-12** (19:24, Seb) The portal doesn't wait for every player: whoever uses it after the boss takes the group through. Only the van has a ready check.
+- **2026-12-12** (evening) The hourly check on the multiplayer chat was turned off at Seb's request: step 3 was merged and nothing was left for it to hand out (its last run had also failed).
+- **2026-12-13** (Seb) Answers to the co-op decisions: personal loot; the economy needs more testing; one shared map (built, IGP v22.1); keep the non-pausing menus, revive, difficulty scaling and shared Hideout floor; the start waits for every player (no "start without them"); first-stage tips stay host-only until a tutorial overhaul, later, in its own chat.
+- **2026-12-13** Seb's first two-browser test showed the host's shots looking far too fast on the friend's screen. Not an illusion: the friend's screen sometimes took the host's bullets for its own and flew them twice; shots also hung ~80 ms where they appeared. Fixed in IGP v22.1 (the host stamps each shot's firing time) and measured before and after.
+- **2026-12-13** Homepage about section, from Seb's words: a line about him, his likes (Pokémon, indie games, curiosity, learning), "That's how I do it.", GitHub and Discord (a button that copies the username, since Discord has no link to a username). It sits under the projects, so the top stays as Seb designed it (no line under the wordmark). A Buy Me a Coffee link comes later: fine as a small link to that site (the trademark rules are about pages on seb.how that take money, not a tip jar elsewhere), never a payment page on seb.how.
+- **2026-12-13** www.seb.how will redirect to seb.how with a Cloudflare redirect rule (free; Seb clicks it in, or Claude in Chrome when it's connected). Not in the homepage's Worker: that would run the Worker on every homepage visit, which counts against the account's free daily Worker requests that the game's rooms also use. The rule's setup is recorded under Hosting plan, since it can't live in a repo.
+- **2026-12-13** Characters (a big update Seb is planning: several characters with their own traits) will be built in a new workstream chat on its own branch, after Seb and the main chat settle the design here. Reason: it reworks the player system and must work online, which is exactly what the cross-chat rules give its own chat; it would also crowd the coordinator's context. The tutorial overhaul gets the same treatment later.
 
 ## Open questions and small to-dos
-- The "about" link points at the top of the page, which has no about text since the intro line was removed. Add a short line, or drop the link? (Also helps the "obviously personal" trademark rule.)
+- Buy Me a Coffee link in the about section, once Seb has one.
 - "How I made it" pages (seb.how/<name>/how), starting with the game.
-- Decide on www.seb.how: redirect it to seb.how, or leave it unused.
 
 ## Next steps
-1. Seb and a friend play a run online from two homes: seb.how/igp > Play with friends > Copy invite link (step 3's finish line). If something breaks, note what each screen showed; the lobby shows each friend's link (direct or relay).
-2. Seb confirms or changes the multiplayer decisions to confirm (design doc, Online co-op; the full list at the top of `docs/notes-multiplayer.md`).
-3. Seb asks friends about personal vs first-to-grab loot (`LOOT.mode` switches it).
+1. Seb and a friend play a run online from two homes: seb.how/igp > Play with friends > Copy invite link (step 3's finish line). Watch whether the friend's view of shots now looks right (fixed in v22.1), and the co-op economy (decision still open).
+2. Seb adds the www.seb.how redirect (about 2 minutes, steps under Hosting plan), or connects Claude in Chrome and asks the main chat.
+3. Characters: Seb shares his ideas in the main chat; together they settle the design; the main chat writes the brief; Seb opens a new chat in this Project with it.
 4. Optional: the relay secrets on the Previews Base (Seb, at his PC), only if friends should test future rounds before they go live.
