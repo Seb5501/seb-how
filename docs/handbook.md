@@ -60,7 +60,7 @@ Since 2026-12-13 the seb.how project runs on claude.ai's "Let Claude coordinate 
 |---|---|---|---|
 | Fix invisible boss for co-op guests | A friend who joined online couldn't see the boss: their page dropped it, because bosses live in BOSSES, not ENEMIES | seb-igp, `claude/project-thread-xhknfd`, PR #1 | Ready; waiting for Seb's merge |
 | Make stage 1 easier after playtest | Build step 1 of the next version, with Seb's 15 Dec asks: stage 1's enemy cap halved, the vault down to 2 lock minigames, a red pulse at the screen edge on low health | seb-igp, `claude/project-thread-86dedx` | Built; tests, screenshot and PR next |
-| Update handbook with today's workflow | This section | seb-how, `claude/project-thread-4t8476` | PR open |
+| Update handbook with today's workflow | This section | seb-how, `claude/project-thread-4t8476`, PR #2 | Waiting for Seb's merge |
 
 Also waiting for Seb's merge, from 2026-12-14: seb-igp PR #2 (the design doc's "Next version") and seb-how PR #1 (the handbook it describes).
 
@@ -221,7 +221,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - "How I made it" pages (seb.how/<name>/how), starting with the game.
 
 ## Next steps
-1. Seb: merge the waiting PRs. seb-igp PR #1 (the boss fix) goes live on seb.how/igp; seb-igp PR #2 and seb-how PR #1 are the next version's docs; this handbook update builds on seb-how PR #1, so merging it merges both.
+1. Seb: merge the waiting PRs. seb-igp PR #1 (the boss fix) goes live on seb.how/igp; seb-igp PR #2 and seb-how PR #1 are the next version's docs; seb-how PR #2 (this workflow) builds on PR #1, so merging #2 merges both.
 2. With the boss fix live, finish a whole run online from two homes (step 3's finish line). The co-op economy is still open.
 3. "Make stage 1 easier after playtest" runs its tests and opens its PR; Seb playtests it. Then the next version's step 2 (new gun synergies, can run alongside), then steps 3-12 one at a time: about 2 or 3 steps a day fits the usage limit.
 4. Optional: the relay secrets on the Previews Base (Seb, at his PC), only if friends should test future rounds before they go live.
