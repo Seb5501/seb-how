@@ -10,5 +10,8 @@
   },
   "routes": [
     { "pattern": "seb.how", "custom_domain": true }
-  ]
+  ],
+  // Branch previews (Cloudflare "Worker Previews"): a branch build runs `wrangler preview`, which refuses to run
+  // without this block. It can stay empty: assets and settings above apply to previews too. Production ignores it.
+  "previews": {}
 }
