@@ -22,7 +22,7 @@ Project-specific details live in each project's own design doc (see Projects).
 | Address | What | Repo | Status |
 |---|---|---|---|
 | seb.how | Homepage: a dark numbered index of all projects with a preview panel; seb.how/about/ about Seb; www.seb.how redirects here | Seb5501/seb-how | Live since 2026-12-11; about page since 2026-12-13 |
-| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Live, v22.1: online co-op for 2-4 ("Play with friends", invite links); connection test at /igp/nettest |
+| seb.how/igp | Illegal Gun Parts (top-down shooter, gun-parts builder) | Seb5501/seb-igp | Live, v22.3: online co-op for 2-4 ("Play with friends", invite links); connection test at /igp/nettest |
 | seb.how/<name> | Each future project at its own short path | seb-<name> | |
 | seb.how/<name>/how (idea) | Optional "how I made it" page per project: what was tried, learned, broken | in the project's repo | Idea, fits the name |
 | seb.how/igp/room/<CODE> | Multiplayer rooms (signaling only), inside the game's Worker | Seb5501/seb-igp | Live since 2026-12-12 |
@@ -58,11 +58,11 @@ Since 2026-12-13 the seb.how project runs on claude.ai's "Let Claude coordinate 
 **Threads today (2026-12-15)**
 | Thread | Job | Repo and branch | State |
 |---|---|---|---|
-| Fix invisible boss for co-op guests | A friend who joined online couldn't see the boss: their page dropped it, because bosses live in BOSSES, not ENEMIES | seb-igp, `claude/project-thread-xhknfd`, PR #1 | Ready as v22.2; waiting for Seb's merge (before stage 1's) |
-| Make stage 1 easier after playtest | Build step 1 of the next version, with Seb's 15 Dec asks: stage 1's enemy cap halved, the vault down to 2 lock minigames, a red pulse at the screen edge on low health | seb-igp, `claude/project-thread-86dedx` | Tested as v22.3; PR open, waiting for Seb's merge |
-| Update handbook with today's workflow | This section | seb-how, `claude/project-thread-4t8476`, PR #2 | Waiting for Seb's merge |
+| Fix invisible boss for co-op guests | A friend who joined online couldn't see the boss: their page dropped it, because bosses live in BOSSES, not ENEMIES | seb-igp, `claude/project-thread-xhknfd`, PR #1 | Merged on Seb's yes as v22.2; live, checked with two browsers |
+| Make stage 1 easier after playtest | Build step 1 of the next version, with Seb's 15 Dec asks: stage 1's enemy cap halved, the vault down to 2 lock minigames, a red pulse at the screen edge on low health | seb-igp, `claude/project-thread-86dedx`, PR #3 | Merged on Seb's yes as v22.3; live |
+| Update handbook with today's workflow | This section | seb-how, `claude/project-thread-4t8476`, PR #2 | Merged on Seb's yes, with PR #1 |
 
-Also waiting for Seb's merge, from 2026-12-14: seb-igp PR #2 (the design doc's "Next version") and seb-how PR #1 (the handbook it describes).
+Still waiting for Seb's merge, from 2026-12-14: seb-igp PR #2 (the design doc's "Next version").
 
 **Life of a thread**
 1. **Started:** the coordinator opens it with Seb's message and a short brief: what to do, what not to touch, and which doc section holds the design.
@@ -109,7 +109,7 @@ Also waiting for Seb's merge, from 2026-12-14: seb-igp PR #2 (the design doc's "
 | Workstream | Status | Brief |
 |---|---|---|
 | Online co-op | Steps 1-3 merged (v20 to v22.1). Fixes after friend tests get their own thread (the boss fix today). The co-op economy is still open | Design doc "Step 3 brief", the walkthrough doc, `docs/notes-multiplayer.md` |
-| Next version: characters, saves, gems, character parts | Design settled 2026-12-14. Step 1 (easier stage 1) in progress today; step 2 (new gun synergies) can run alongside it; steps 3-10 one at a time, then 11 | IGP design doc, "Next version" |
+| Next version: characters, saves, gems, character parts | Design settled 2026-12-14. Step 1 (easier stage 1) live as v22.3 on 2026-12-15; step 2 (new gun synergies) next, and it can run alongside another step; steps 3-10 one at a time, then 11 | IGP design doc, "Next version" |
 | Hideout tutorial | Step 12: builds last, since it teaches everything before it | IGP design doc, "Next version" (step 12) |
 
 ## Hosting plan
@@ -208,7 +208,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - **2026-12-13** (Seb) The seb.how project now uses claude.ai's built-in "Let Claude coordinate this project": one coordinator in the project chat, work in threads. HOW - Main continues as a thread there.
 - **2026-12-13** (Seb) "Always Use HTTPS" turned on for seb.how by HOW - Main through Seb's Chrome (Hosting plan).
 - **2026-12-14** (Seb, after his brother's playtest) Stage 1 gets easier: fewer enemies and fewer kinds, plenty of ammo, then a slow ramp. Runs will start in the Hideout with a short tutorial before the van. His brother played 15-20 minutes and was hooked, but met about 7 kinds of enemy at once with no ammo near the boss.
-- **2026-12-14** First friend test from two homes (friend hosting, Seb joining stage 1): connection and delay were fine, but the boss was invisible on the joiner's screen. Cause: a friend's page looked up enemy kinds only in ENEMIES, and bosses live in BOSSES, so it dropped the boss (its hits came from nowhere and the joiner's shots passed through it). Fixed on branch `claude/project-thread-xhknfd`, seb-igp PR #1, with checks for every boss in test/online2.py; ships as v22.2 (number from the coordinator, 15 Dec), merging before the stage 1 PR (v22.3).
+- **2026-12-14** First friend test from two homes (friend hosting, Seb joining stage 1): connection and delay were fine, but the boss was invisible on the joiner's screen. Cause: a friend's page looked up enemy kinds only in ENEMIES, and bosses live in BOSSES, so it dropped the boss (its hits came from nowhere and the joiner's shots passed through it). Fixed on branch `claude/project-thread-xhknfd`, seb-igp PR #1, with checks for every boss in test/online2.py; merged by Seb's yes on 15 Dec as v22.2, live on seb.how/igp (checked with two browsers on the live site: the friend sees the King).
 - **2026-12-14** (Seb) The next IGP version, to try and test: you own a saved character, used solo or in co-op, where each player brings a saved character or starts fresh; no XP: character parts on five body slots give each class its abilities and passives, with the same brands and rarities as gun parts and synergies of their own (Seb accepts the risk of too many items to read); gems become slow, endless tunes saved to the character, spent only in the Hideout, tiny steps with no cap (Borderlands 2 Badass Rank), replacing the 14 brand and gun-type tracks; 20 Minutes Till Dawn ideas (kill clip, fan fire, ...) become new gun synergies. This replaces the 13 Dec ideas of level-up cards during a run and a rune board for gems. The characters stay as settled on 13 Dec (Gunsmith, Bulwark, Medic, all starting basic).
 - **2026-12-14** The next version is written into the IGP design doc ("Next version") as eleven small steps, each its own thread and PR: easier stage 1, six new gun synergies, character groundwork, the three characters one at a time, saved characters, the gem rework, character parts, character synergies, the Hideout tutorial.
 - **2026-12-14** (Seb) Character parts reset each run, like guns, rather than staying on the saved character: each run's build stays fresh and stage 1 only has to be balanced for the starting kit, while gems carry the endless progress.
@@ -222,7 +222,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - "How I made it" pages (seb.how/<name>/how), starting with the game.
 
 ## Next steps
-1. Seb: merge the waiting PRs. seb-igp PR #1 (the boss fix) goes live on seb.how/igp; seb-igp PR #2 and seb-how PR #1 are the next version's docs; seb-how PR #2 (this workflow) builds on PR #1, so merging #2 merges both.
-2. With the boss fix live, finish a whole run online from two homes (step 3's finish line). The co-op economy is still open.
-3. "Make stage 1 easier after playtest" runs its tests and opens its PR; Seb playtests it. Then the next version's step 2 (new gun synergies, can run alongside), then steps 3-12 one at a time: about 2 or 3 steps a day fits the usage limit.
+1. Seb: merge seb-igp PR #2 (the design doc's "Next version"), so the game repo's copy catches up.
+2. Play v22.2 and v22.3 with a friend from two homes: the boss shows for whoever joins, and stage 1 is easier. Finish a whole run online (step 3's finish line). The co-op economy is still open.
+3. The next version's step 2 (new gun synergies), then steps 3-12 one at a time: about 2 or 3 steps a day fits the usage limit.
 4. Optional: the relay secrets on the Previews Base (Seb, at his PC), only if friends should test future rounds before they go live.
