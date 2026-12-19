@@ -35,7 +35,7 @@ The master copy is `docs/handbook.md` in the `seb-how` repo, changed only by PR.
 | What | Where |
 |---|---|
 | seb.how, the homepage (a dark numbered index of all projects; /about/; www redirects here) | repo `Seb5501/seb-how`, files in `public/`. Live since 2026-12-11 |
-| seb.how/igp, Illegal Gun Parts (top-down looter shooter, guns built from parts) | repo `Seb5501/seb-igp`. Live: **v22.46** (18 Dec). Connection test at /igp/nettest; co-op rooms at seb.how/igp/room/<CODE> |
+| seb.how/igp, Illegal Gun Parts (top-down looter shooter, guns built from parts) | repo `Seb5501/seb-igp`. Live: **v22.49** (19 Dec). seb.how/igp is the public daily run; the full game (normal runs, co-op) is the lab at seb.how/igp/lab/, locked: it opens only after Seb's key link (the Worker secret `LAB_KEY`). Connection test at /igp/nettest; co-op rooms at seb.how/igp/room/<CODE> |
 | seb.how/<name> | each future project at its own short path, repo `seb-<name>` |
 | seb.how/<name>/how (idea) | an optional "how I made it" page per project |
 | This handbook and its history | seb-how `docs/handbook.md`, `docs/history.md` (older log entries, finished plans, the old separate chats) |
@@ -153,6 +153,7 @@ Entries before 17 Dec 2026 are in `docs/history.md`. When this log passes about 
 - **2026-12-17** (Seb) IGP Hideout shops redone around keepers who talk and an item of the day (v22.28). His order for the rest: gems and Violet's tunes (gems shared by every character, v22.30), Cold Storage kept simple (2 slots, v22.35), then the tutorial, "the most important" (v22.34 quiet stage screen, v22.40 first-time lesson and keepers' tips).
 - **2026-12-17 to 18** (Seb, after playing each class and a 3-player co-op session) Playtest rounds shipped as v22.31-v22.46, one thread and PR each, merged one at a time on his yes. Big ones: boss shields come back once at half health and bosses enrage at 25%, touching an enemy hurts, all workbench changes are free, the van leaves when everyone stands in its bay.
 - **2026-12-18** (Seb asked for every doc to be checked, reworded and better organized, "mostly for you and threads to work better") The IGP design doc (209 KB) became a 9 KB start page plus seven topic files in `docs/design/`, with a code map and a test guide table; this handbook got a "Start here" list, a map of every doc, and lost its stale status tables (the design doc's start page holds the build status); its 16 Dec log moved to `docs/history.md`; project memory's index now puts the notes a thread needs first and lists finished threads' notes apart.
+- **2026-12-19** (Seb, after the "what's next" deck) IGP goes public as a daily-run demo: one seeded solo run a day for everyone (today's character, starter gun, 4 brands, 3 modifiers, a score; no co-op), with a global leaderboard next. The full game moved to a lab page locked by a key link (no password box, per the domain rules), and the game's repo goes private. Normal runs reopen with an unlock ladder if players ask (v22.49, seb-igp `docs/design/daily.md`).
 
 ## Open questions and small to-dos
 - Buy Me a Coffee link in the about section, once Seb has one.
