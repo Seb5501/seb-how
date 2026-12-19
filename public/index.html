@@ -103,9 +103,9 @@ footer div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;pa
 </div>
 
 <aside class="preview" aria-live="polite">
-<span class="meta mono" id="pv-meta">001 · v22 · keyboard + mouse · 1–4 players</span>
+<span class="meta mono" id="pv-meta">001 · v22 · keyboard + mouse · daily run</span>
 <a class="shot" id="pv-shot" href="/igp/"><img id="pv-img" src="/img/igp.webp" width="800" height="500" alt="Illegal Gun Parts: a top-down fight with scavs, the player aiming a rifle"></a>
-<p class="desc" id="pv-desc">Top-down shooter. Build every gun from scavenged parts, alone or with friends.</p>
+<p class="desc" id="pv-desc">Top-down shooter. Build every gun from scavenged parts. A new run every day, the same for everyone.</p>
 <div class="actions">
 <a class="btn how" id="pv-how" aria-disabled="true" title="Coming soon">How</a>
 <a class="btn play" id="pv-play" href="/igp/">Play</a>
@@ -118,8 +118,8 @@ footer div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;pa
 <script>
 // Each project's preview. Add an entry here and a row in the list above; "how" stays dimmed until that page exists.
 const P = {
-  igp: { meta: '001 · v22 · keyboard + mouse · 1–4 players', img: '/img/igp.webp', alt: 'Illegal Gun Parts: a top-down fight with scavs, the player aiming a rifle',
-         desc: 'Top-down shooter. Build every gun from scavenged parts, alone or with friends.', play: '/igp/', how: null },
+  igp: { meta: '001 · v22 · keyboard + mouse · daily run', img: '/img/igp.webp', alt: 'Illegal Gun Parts: a top-down fight with scavs, the player aiming a rifle',
+         desc: 'Top-down shooter. Build every gun from scavenged parts. A new run every day, the same for everyone.', play: '/igp/', how: null },
 };
 const $ = id => document.getElementById(id);
 function show(key, row) {
