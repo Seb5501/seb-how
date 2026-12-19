@@ -154,9 +154,9 @@ Entries before 17 Dec 2026 are in `docs/history.md`. When this log passes about 
 - **2026-12-17 to 18** (Seb, after playing each class and a 3-player co-op session) Playtest rounds shipped as v22.31-v22.46, one thread and PR each, merged one at a time on his yes. Big ones: boss shields come back once at half health and bosses enrage at 25%, touching an enemy hurts, all workbench changes are free, the van leaves when everyone stands in its bay.
 - **2026-12-18** (Seb asked for every doc to be checked, reworded and better organized, "mostly for you and threads to work better") The IGP design doc (209 KB) became a 9 KB start page plus seven topic files in `docs/design/`, with a code map and a test guide table; this handbook got a "Start here" list, a map of every doc, and lost its stale status tables (the design doc's start page holds the build status); its 16 Dec log moved to `docs/history.md`; project memory's index now puts the notes a thread needs first and lists finished threads' notes apart.
 - **2026-12-19** (Seb, after the "what's next" deck) IGP goes public as a daily-run demo: one seeded solo run a day for everyone (today's character, starter gun, 4 brands, 3 modifiers, a score; no co-op), with a global leaderboard next. The full game moved to a lab page locked by a key link (no password box, per the domain rules), and the game's repo goes private. Normal runs reopen with an unlock ladder if players ask (v22.49, seb-igp `docs/design/daily.md`).
+- **2026-12-19** (Seb made one) Buy Me a Coffee: buymeacoffee.com/sepastian, a link only (never a payment page on seb.how). It sits on the about page (row 04, "coffee"), and in IGP's title footer and the daily's run summary (v22.49).
 
 ## Open questions and small to-dos
-- Buy Me a Coffee link in the about section, once Seb has one.
 - "How I made it" pages (seb.how/<name>/how), starting with the game.
 - HSTS on seb.how (optional; Always Use HTTPS is on).
 - The relay secrets on the Previews Base (Seb, at his PC), only if friends should test future rounds before they go live.
