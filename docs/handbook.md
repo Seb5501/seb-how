@@ -127,7 +127,7 @@ Since 2026-12-13 the seb.how project runs on claude.ai's "Let Claude coordinate 
 
 ## If it ever makes money (direction agreed 2026-12-11; not a goal, see About Seb)
 - Free web version on seb.how to build an audience; ads or a game portal for reach later (since seb-igp v22.55 the daily has an itch.io copy that Seb uploads by hand).
-- A paid Steam version with more content once the game is solid; the web version becomes its demo. Online co-op is a selling point. (A friend suggested Steam after a playtest; Seb is thinking about Steam and maybe Godot later.)
+- A paid Steam version with more content once the game is solid; the web version becomes its demo. Online co-op is a selling point. (Seb's direction since 22 Dec: a proper full game for Steam, the daily run as its free demo; the plan is seb-igp's `docs/design/full-game.md`.)
 - Avoid deals that would make the web version exclusive to one portal while seb.how is the main home.
 
 ## Domain and trademark rules (seb.how)
@@ -156,6 +156,7 @@ Entries before 17 Dec 2026 are in `docs/history.md`. When this log passes about 
 - **2026-12-19** (Seb, after the "what's next" deck) IGP goes public as a daily-run demo: one seeded solo run a day for everyone (today's character, starter gun, 4 brands, 3 modifiers, a score; no co-op), with a global leaderboard next. The full game moved to a lab page locked by a key link (no password box, per the domain rules), and the game's repo goes private. Normal runs reopen with an unlock ladder if players ask (v22.49, seb-igp `docs/design/daily.md`).
 - **2026-12-19** (Seb, before leaving for the evening) IGP's daily gets its global leaderboard (seb-igp v22.54: one ranked run a day, like Spelunky's daily, and practice runs after it that never count; the game's own Worker keeps each player's ranked run, nickname plus a hidden id, a word filter on names, Seb removes cheaters with his lab key) and an itch.io copy of the daily that posts to the same leaderboard (v22.55; Seb uploads the zip from `build.py` by hand). The older itch copy of the full game with co-op (seb-igp PR #49, seb-how PR #11) was closed unmerged: the public game is the daily now.
 - **2026-12-19** (Seb made one) Buy Me a Coffee: buymeacoffee.com/sepastian, a link only (never a payment page on seb.how). It sits on the about page (row 04, "coffee"), and in IGP's title footer and the daily's run summary (v22.49).
+- **2026-12-22** (Seb, after playing the Night Market look) IGP becomes a proper full game aimed at Steam: a choice of where to go after each stage, the Hideout only between runs, a campaign, meta progression and an unlock ladder. The daily run stays as its free demo, and the demo comes first, in the browser. After it the full game is built in Godot 4 with C# (Claude's pick after trying it, Seb's yes), and the workbench rides in a van between stages. What's decided, what's open and the build order: seb-igp `docs/design/full-game.md`.
 
 ## Open questions and small to-dos
 - "How I made it" pages (seb.how/<name>/how), starting with the game.
