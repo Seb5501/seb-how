@@ -27,7 +27,7 @@ Under the domain dispute rules (UDRP) a brand must prove all three: same/confusi
 - If they ever get in touch: reply politely, don't ignore it, bring the message to a session, consider a lawyer if it gets serious.
 
 ## Look and feel (seb.how)
-- Dark index, picked by Seb from three directions on 2026-12-11 (design canvas: https://claude.ai/artifact/BBQWaWcWqA8LN54ET46fpd). Seb's edits: no intro line under the wordmark; each project's description sits in the preview panel under its screenshot; the meta line (number · version · controls) sits above the screenshot.
+- Dark index, picked by Seb from three directions on 2026-12-11 (design canvas: https://claude.ai/artifact/BBQWaWcWqA8LN54ET46fpd). Seb's edits: no intro line under the wordmark; each project's description sits in the preview panel under its screenshot; the meta line (number · demo or version · controls) sits above the screenshot. The game's picture (`public/img/igp.webp`) shows its three characters under the neon name, like the itch.io cover, because a real screenshot is too small to read there. `make_front_page.py`, beside `make_cover.py` in the project's files (`igp-itch/demo/cover-tools/`), makes it again after a change of looks. Its text stands twice in `index.html`, in the page and in the script, and both must say the same.
 - Colours: background #0E0F12, text #EDEEF0, muted #A3A7B0, lines #2A2D34, accent yellow #F3C544, "playable" green #7FD69B.
 - Fonts: Space Grotesk (headings, text) and JetBrains Mono (labels), both served from seb.how itself (SIL Open Font License), not from Google: faster, and visitors' browsers don't contact Google.
 - Every page has a share preview (title, line, 1200×630 picture) so links look good in chats.
