@@ -145,6 +145,5 @@ Entries before 18 Dec 2026 are in `docs/history.md`. When this log passes about 
 - "How I made it" pages (seb.how/<name>/how), starting with the game.
 - HSTS on seb.how (optional; Always Use HTTPS is on).
 - The relay secrets on the Previews Base (Seb, at his PC), only if friends should test future rounds before they go live.
-- The homepage's picture and line for the game still show the old drawn look (asked Seb on 24 Dec whether to change them).
 - Why Cloudflare's preview builds fail on seb-igp branches (needs the dashboard, so Seb's Chrome).
 - Game work in progress and what's next: the IGP design doc's start page ("Where the work stands", "Still open").
